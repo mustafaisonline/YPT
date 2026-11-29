@@ -113,10 +113,9 @@ def wave(h=190):
 
 def ghost_plane(plane=True):
     """a quiet airport glow for the content slides"""
-    return '''<svg class="dk-ghost" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<rect width="1920" height="1080" fill="url(#dk-sky)" opacity=".9"/><circle cx="1500" cy="900" r="520" fill="url(#dk-sunr)"/>
-<use class="dk-cloud" href="#dk-cloudsym" x="1420" y="130" width="340" height="113" style="opacity:.6;--cd:100s"/><use class="dk-cloud" href="#dk-cloudsym" x="120" y="520" width="280" height="93" style="opacity:.4;--cd:130s"/>
-''' + ('<use href="#dk-plane" x="1330" y="800" width="620" height="222" opacity=".9"/>' if plane else '') + '</svg>'
+    pl = '<use href="#dk-plane" x="1330" y="800" width="620" height="222" opacity=".9"/>' if plane else ''
+    return ('<svg class="dk-ghost" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+            '<rect width="1920" height="1080" fill="url(#dk-sky)" opacity=".9"/><circle cx="1500" cy="900" r="520" fill="url(#dk-sunr)"/>' + pl + '</svg>')
 
 
 LOGO = '<img class="dk-logo" src="assets/images/ypt-logo-320.png" alt="Your Partner Technologies" width="320" height="320">'
@@ -174,20 +173,20 @@ def s2():
     ]
     left = ''.join(f'<div class="dk-row a" style="--d:{300 + i * 110};background:linear-gradient(90deg,{bg},#fff 140%)">{chip(ic_, c, "#fff", 80, 40)}<div><b>{t}</b><span>{d}</span></div></div>' for i, (t, d, ic_, c, bg) in enumerate(cards))
     ch = [  # name, account, user type, icon, colour, x, y
-        ('Flights', 'Account A', 'Standard User', 'plane', '#e8344e', 970, 290),
-        ('Mobile App', 'Account B', 'Registered User', 'phone', '#1f57f0', 770, 470),
-        ('Loyalty', 'Account C', 'Premium Member', 'gift', '#7a3cf0', 1170, 470),
-        ('Website', 'Account D', 'Guest Bookings', 'laptop', '#0fa968', 790, 720),
-        ('Hotels / Holidays', 'Account E', 'Travel Customer', 'bed', '#ff6a13', 1150, 720),
+        ('Flights', 'Account A', 'Standard User', 'plane', '#e8344e', 965, 280),
+        ('Mobile App', 'Account B', 'Registered User', 'phone', '#1f57f0', 755, 440),
+        ('Loyalty', 'Account C', 'Premium Member', 'gift', '#7a3cf0', 1175, 440),
+        ('Website', 'Account D', 'Guest Bookings', 'laptop', '#0fa968', 785, 700),
+        ('Hotels / Holidays', 'Account E', 'Travel Customer', 'bed', '#ff6a13', 1145, 700),
     ]
-    cx, cy = 1070, 660
-    lines = ''.join(f'<path class="dk-flow" d="M{x + 100} {y + 88} L{cx} {cy}" stroke="{c}" style="--d:{i * 0.4}s"/>' for i, (_, _, _, _, c, x, y) in enumerate(ch))
+    cx, cy = 1065, 650
+    lines = f'<circle class="dk-flow" cx="{cx}" cy="{cy}" r="252" stroke="#7fa2e8" style="--d:0s"/>'
     boxes = ''.join(f'<div class="dk-chan a" style="left:{x}px;top:{y}px;--d:{500 + i * 90}">{ic(icn, 50, c, 1.9)}<b>{n}</b><small>({a}<br>({u})</small></div>' for i, (n, a, u, icn, c, x, y) in enumerate(ch))
     return f'''{ghost_plane()}{wave(150)}{LOGO}
 <div class="dk-pad">{head('THE PROBLEM', 'One Customer. Multiple Identities.', 'An Invisible Opportunity.', 'Customers engage with your airline through multiple channels and business entities, but are often treated as different people.', 1500, 64, 640)}
 <div class="dk-rows">{left}</div></div>
 <svg class="dk-links" viewBox="0 0 1920 1080" aria-hidden="true">{lines}</svg>
-<div class="dk-trav-wrap a" style="--d:380"><i class="dk-halo"></i>{TRAVELLER}</div>
+<div class="dk-trav-wrap a" style="--d:380">{TRAVELLER}</div>
 {boxes}
 <aside class="dk-key a" style="--d:900">{chip('help', '#fff', '#ff6a13', 92, 52)}<h3>The Key Question</h3>
 <p>When a customer interacts at any entity or channel, do you know their <b>true identity,</b> relationship and <b>value</b> across your <b>entire airline</b> business?</p></aside>'''
@@ -202,7 +201,7 @@ def s3():
     ]
     rows = ''.join(f'<div class="dk-row dk-row-s a" style="--d:{300 + i * 110}">{chip(ic_, c, "#eef3ff", 76, 38)}<div><b>{t}</b><span>{d}</span></div></div>' for i, (t, d, ic_, c) in enumerate(feats))
     import math
-    cx, cy, R = 1400, 640, 300
+    cx, cy, R = 1400, 565, 330
     sat = [('Airline /<br>Flights', 'plane', '#e8344e'), ('Hotels /<br>Holidays', 'bed', '#ff6a13'), ('Retail /<br>Lifestyle', 'cart', '#7a3cf0'),
            ('Fintech /<br>Payments', 'card', '#1f57f0'), ('Food /<br>Onboard', 'fork', '#0fa968'), ('Loyalty /<br>Rewards', 'gift', '#7a3cf0')]
     nodes = arrows = ''
@@ -210,14 +209,14 @@ def s3():
         a = math.radians(-90 + i * 60)
         x, y = cx + R * math.cos(a), cy + R * math.sin(a)
         ux, uy = math.cos(a), math.sin(a)
-        arrows += f'<path class="dk-flow dk-flow-a" d="M{x - ux * 105:.0f} {y - uy * 105:.0f} L{cx + ux * 178:.0f} {cy + uy * 178:.0f}" stroke="#0b1f6b" marker-end="url(#dk-arr)" style="--d:{i * .3}s"/>'
-        nodes += f'<div class="dk-sat a" style="left:{x - 104:.0f}px;top:{y - 104:.0f}px;--d:{600 + i * 90}">{ic(icn, 62, c, 1.9)}<b>{t}</b></div>'
+        arrows += f'<path class="dk-flow dk-flow-a" d="M{x - ux * 104:.0f} {y - uy * 104:.0f} L{cx + ux * 172:.0f} {cy + uy * 172:.0f}" stroke="#0b1f6b" marker-end="url(#dk-arr)" style="--d:{i * .3}s"/>'
+        nodes += f'<div class="dk-sat a" style="left:{x - 95:.0f}px;top:{y - 95:.0f}px;--d:{600 + i * 90}">{ic(icn, 56, c, 1.9)}<b>{t}</b></div>'
     return f'''{ghost_plane(False)}{wave(150)}{LOGO}
 <div class="dk-pad">{head('THE SOLUTION', 'A Single Customer View (SCV)', 'Across Your Entire Airline Business', 'Unify customer identities from all channels and business entities into one trusted, holistic profile.', 1500, 60, 800)}
 <div class="dk-rows dk-rows-s">{rows}</div></div>
 <svg class="dk-hubsvg" viewBox="0 0 1920 1080" aria-hidden="true"><defs><marker id="dk-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b1f6b"/></marker></defs>
 <circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#bcd3fb" stroke-width="22" opacity=".55"/>{arrows}</svg>
-<div class="dk-hub a" style="left:{cx - 178}px;top:{cy - 178}px;--d:420"><div class="dk-hub-in">{ic('user', 84, '#fff', 1.7)}<b>Single<br>Customer View</b><span>Golden Record</span></div></div>
+<div class="dk-hub a" style="left:{cx - 160}px;top:{cy - 160}px;--d:420"><div class="dk-hub-in">{ic('user', 72, '#fff', 1.7)}<b>Single<br>Customer View</b><span>Golden Record</span></div></div>
 {nodes}'''
 
 
@@ -230,7 +229,7 @@ def s4():
         ('Maximize<br>Customer Value', 'Recognize and treat customers based on their total relationship and LTV.', 'gem', '#1f57f0', '#e6edff'),
     ]
     cs = ''.join(f'<div class="dk-imp a" style="--d:{250 + i * 110};--c:{c};background:linear-gradient(180deg,{bg},#fff 130%)"><span class="dk-imp-ic">{ic(icn, 62, c, 1.9)}</span><b>{t}</b><p>{d}</p></div>' for i, (t, d, icn, c, bg) in enumerate(cards))
-    return f'''{ghost_plane()}{wave(170)}{LOGO}
+    return f'''{ghost_plane(False)}{wave(170)}{LOGO}
 <div class="dk-pad">{head('THE BUSINESS IMPACT', 'Recognize the Customer.', None, None, 1600, 62).replace('Recognize the Customer.', 'Recognize the Customer. <em>Unlock Greater Value.</em>')}
 <p class="dk-sub a" style="--d:160;max-width:1500px;font-size:30px">Turn a fragmented customer journey into a connected, personalized and higher-value relationship across your airline business.</p>
 <div class="dk-imps">{cs}</div>
@@ -240,15 +239,15 @@ def s4():
 def s5():
     plats = [('IBM InfoSphere MDM', '(Enterprise, Cloud)', '~US$ 25M - 45M'), ('Informatica MDM / Customer 360', '(Cloud, Consumption-based)', '~US$ 28M - 40M'),
              ('Reltio Data Cloud', '(Customer Mastering, Cloud)', '~US$ 20M - 36M'), ('Semarchy xDM', '(Enterprise, Cloud)', '~US$ 30M - 60M')]
-    pl = ''.join(f'<div class="dk-plat a" style="--d:{300 + i * 90}"><span class="dk-mark">{n.split()[0][:1]}</span><div><b>{n}</b><small>{s_}</small></div><em>{p}<small>(5-Year TCO)</small></em></div>' for i, (n, s_, p) in enumerate(plats))
+    pl = ''.join(f'<div class="dk-plat a" style="--d:{300 + i * 90}"><span class="dk-mark" style="background:{mc}">{mk}</span><div><b>{n}</b><small>{s_}</small></div><em>{p}<small>(5-Year TCO)</small></em></div>' for i, ((n, s_, p), (mk, mc)) in enumerate(zip(plats, [('IBM', '#1f4fd8'), ('Inf', '#e0561a'), ('Re', '#5a35c0'), ('Se', '#0b8678')])))
     seg = [('Software Licenses', 'US$ 20.00M (59%)', '(MDM Platform, Enterprise Cloud)', 59, '#1f57f0'), ('Implementation', 'US$ 4.00M (12%)', '(Design, Build, Integration, Testing)', 12, '#ff9a2e'),
            ('Cloud Infrastructure', 'US$ 6.00M (18%)', '(Compute, Storage, Data Processing)', 18, '#27ae60'), ('Operations (Run &amp; Support)', 'US$ 3.75M (11%)', '(Platform Ops, Monitoring, Support)', 11, '#8a4cf0')]
-    C = 2 * 3.14159265 * 120
+    C = 2 * 3.14159265 * 126
     off = 0
     arcs = ''
     for i, (_, _, _, pc, col) in enumerate(seg):
         L = C * pc / 100
-        arcs += f'<circle class="dk-arc" cx="170" cy="170" r="120" fill="none" stroke="{col}" stroke-width="64" stroke-dasharray="{L - 3:.1f} {C - L + 3:.1f}" stroke-dashoffset="{-off:.1f}" transform="rotate(-90 170 170)" style="--d:{i * .25}s"/>'
+        arcs += f'<circle class="dk-arc" cx="170" cy="170" r="126" fill="none" stroke="{col}" stroke-width="50" stroke-dasharray="{L - 3:.1f} {C - L + 3:.1f}" stroke-dashoffset="{-off:.1f}" transform="rotate(-90 170 170)" style="--d:{i * .25}s"/>'
         off += L
     leg = ''.join(f'<li><i style="background:{col}"></i><div><b>{n}</b><span>{v}</span><small>{s_}</small></div></li>' for n, v, s_, _, col in seg)
     scope = [('db', '1 Billion+', 'Transactions &amp; Customer Records Processed'), ('cloud', 'Cloud', 'Deployment (AWS / Azure / GCP)'), ('users', 'Customer MDM', '(Single Domain)'),
@@ -269,7 +268,7 @@ def s5():
 
 
 def s6():
-    k = 11   # px per US$ million: both bars drawn to the same scale
+    k = 10   # px per US$ million: both bars drawn to the same scale
     ind = [('20.00M', 59, '#1f57f0', 20), ('4.00M', 12, '#ff9a2e', 4), ('6.00M', 18, '#27ae60', 6), ('3.75M', 11, '#8a4cf0', 3.75)]
     ypt = [('1.00M', 11, '#ff9a2e', 1), ('6.00M', 68, '#27ae60', 6), ('1.875M', 21, '#8a4cf0', 1.875)]
     bi = ''.join(f'<i class="dk-seg" style="height:{v * k:.0f}px;background:{c};--d:{n * .12}s"><b>US$ {a} <small>({p}%)</small></b></i>' for n, (a, p, c, v) in enumerate(ind))
@@ -292,10 +291,10 @@ def s6():
 <div class="dk-barcol dk-barcol-y"><b class="dk-tot o">US$ 8.875M</b><div class="dk-stack dk-stack-y">{by}</div><ul class="dk-yl">{yl}</ul><span>YPT MDM<small>(Our Delivery Model)</small></span></div></div>
 <div class="dk-lower"><b>≈74%</b><span>Lower TCO<small>(5 Years)</small></span></div></div></section>
 <section class="dk-panel dk-tbl a" style="--d:300;left:830px;top:252px;width:980px"><h3>Cost Breakdown &amp; YPT Offering</h3>
-<div class="dk-th"><div></div><div>Cost Component</div><div>Industry (5 Years)<small>(Expected Scenario)</small></div><div>YPT Offering<small>(5 Years)</small></div><div>Change / Value</div></div>
+<div class="dk-th"><div></div><div>Cost Component</div><div class="dk-nw">Industry (5 Years)<small>(Expected Scenario)</small></div><div>YPT Offering<small>(5 Years)</small></div><div>Change / Value</div></div>
 {tr}
 <div class="dk-tot-r a" style="--d:850"><b>Total 5-Year TCO</b><span>US$ 33.75M</span><span class="y">US$ 8.875M</span><span class="g">≈74% LOWER TCO</span></div></section>
-<section class="dk-dm a" style="--d:900"><div class="dk-dm-h"><b>YPT DELIVERY<br>MODEL</b></div>{dl}</section>'''
+<section class="dk-dm a" style="--d:900"><div class="dk-dm-h">YPT DELIVERY<br>MODEL</div>{dl}</section>'''
 
 
 def s7():

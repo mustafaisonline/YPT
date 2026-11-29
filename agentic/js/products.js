@@ -66,6 +66,7 @@
     });
     document.addEventListener('keydown', function (e) {
         if (!open) return;
+        if (open.classList.contains('ps-fs')) wake(open);
         var L = open._lb && open._lb.isOpen() ? open._lb : null;
         if (L && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); L.step(e.key === 'ArrowRight' ? 1 : -1); return; }
         if (open.classList.contains('ps-deckmode') && !L) {
@@ -91,8 +92,12 @@
         showTab(s, n.getAttribute('data-tab'));
         if (n.scrollIntoView) n.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
+    var wakeT = null;
+    function wake(s) { s.classList.add('ps-awake'); clearTimeout(wakeT); wakeT = setTimeout(function () { s.classList.remove('ps-awake'); }, 2800); }
+    document.addEventListener('mousemove', function () { if (open && open.classList.contains('ps-fs')) wake(open); });
+    document.addEventListener('touchstart', function () { if (open && open.classList.contains('ps-fs')) wake(open); }, { passive: true });
     function setFs(s, on) {
-        s.classList.toggle('ps-fs', on);
+        s.classList.toggle('ps-fs', on); if (on) wake(s); else s.classList.remove('ps-awake');
         $$('[data-fs]', s).forEach(function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); var l = $('span', b); if (l) l.textContent = on ? 'Exit full screen' : 'Full screen'; });
         if (on) { if (s.requestFullscreen && !document.fullscreenElement) { try { var r = s.requestFullscreen(); if (r && r.catch) r.catch(function () {}); } catch (x) {} } }
         else if (document.fullscreenElement && document.exitFullscreen) { try { var q = document.exitFullscreen(); if (q && q.catch) q.catch(function () {}); } catch (x) {} }
