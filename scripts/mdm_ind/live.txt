@@ -10,3 +10,4 @@ education
 hospitality
 logistics
 manufacturing
+automotive

@@ -1,0 +1,138 @@
+{
+ "slug": "automotive",
+ "label": "Automotive",
+ "pill": "AUTOMOTIVE &amp; MOBILITY",
+ "pill_icon": "car",
+ "hero_icon": "car",
+ "org": "automotive group",
+ "org_cap": "Automotive Group",
+ "ent": "owner",
+ "ents": "owners",
+ "title2": "for Automotive",
+ "tag_a": "Know Your Owner.",
+ "chan_icons": [
+  "car",
+  "gear",
+  "card",
+  "phone",
+  "compass"
+ ],
+ "hub_icons": [
+  "car",
+  "tag",
+  "gear",
+  "card",
+  "wifi",
+  "compass"
+ ],
+ "regs_short": [
+  "PDPA",
+  "GDPR",
+  "UNECE R155"
+ ],
+ "tile": "One owner across sales, service, finance and app.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "30 Million+ Owner, Prospect & Vehicle Records Managed",
+ "scale_basis": "Estimate: a major OEM or distributor with dealer networks and connected-car apps holds tens of millions of owner, lead, service and vehicle records; records is the right unit. Dealer-level duplicate rates are reported at 20-40%. https://www.qoreai.com/blog/duplicate-customer-records-dealership",
+ "channels": [
+  {
+   "name": "Dealer Sales (DMS)",
+   "account": "Account A",
+   "usertype": "Vehicle Buyer",
+   "icon_hint": "car"
+  },
+  {
+   "name": "Service & Parts",
+   "account": "Account B",
+   "usertype": "Service Customer",
+   "icon_hint": "wrench"
+  },
+  {
+   "name": "Finance & Insurance",
+   "account": "Account C",
+   "usertype": "Financed Owner",
+   "icon_hint": "bank"
+  },
+  {
+   "name": "Connected Car App",
+   "account": "Account D",
+   "usertype": "App User",
+   "icon_hint": "phone"
+  },
+  {
+   "name": "Mobility / Subscription",
+   "account": "Account E",
+   "usertype": "Ride / Rental User",
+   "icon_hint": "key"
+  }
+ ],
+ "hub": [
+  "New Car Sales",
+  "Used Cars",
+  "Service & Parts",
+  "Financing",
+  "Connected Services",
+  "Mobility Services"
+ ],
+ "pains": [
+  {
+   "title": "Dealer Silos",
+   "desc": "Each dealer holds its own copy of the owner"
+  },
+  {
+   "title": "Lost Lifecycle",
+   "desc": "Sales, service and trade-in never joined up"
+  },
+  {
+   "title": "Wasted Outreach",
+   "desc": "Duplicate leads and recall mailings"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024)",
+  "GDPR",
+  "UNECE WP.29 R155/R156 (vehicle cyber and updates)",
+  "Thailand PDPA",
+  "Consumer data / connected-vehicle privacy rules"
+ ],
+ "stats": [
+  {
+   "fact": "Vendor blog: most dealerships run 20-40% duplicate customer records; bad data costs an estimated 3-5% of gross revenue (unverified, vendor).",
+   "url": "https://www.qoreai.com/blog/duplicate-customer-records-dealership"
+  },
+  {
+   "fact": "Ralph Honda: 10,500 of 35,000 records were duplicates (30%), cut to 1% after cleansing (vendor case study).",
+   "url": "https://www.reyrey.com/resources/customer-success-stories/ralph-honda-reduced-duplicate-records-enhanced-customer-data"
+  }
+ ],
+ "tco_total_usd_m": 16,
+ "tco_reasoning": "My estimate: ~30M owner and vehicle records with heavy dealer and DMS integration; sub-linear vs 33.75 gives about 14-18.",
+ "impl_team": "10-14",
+ "ops_team": "4-5",
+ "impl_months": "12-16",
+ "key_question": "When an owner visits any dealer, app or finance channel, do you know who they are, what they drive and their full lifetime value with the brand?",
+ "outcome": "One golden owner record joins vehicle, dealer, finance and app history, enabling retention, accurate recalls and lifecycle marketing.",
+ "impacts": [
+  {
+   "title": "Owner Retention",
+   "desc": "Time service and renewal offers across the lifecycle"
+  },
+  {
+   "title": "Conquest Savings",
+   "desc": "Stop paying to re-acquire existing owners"
+  },
+  {
+   "title": "Recall Reach",
+   "desc": "Reach the right owner for safety campaigns"
+  },
+  {
+   "title": "Dealer Alignment",
+   "desc": "Shared owner view across the dealer network"
+  },
+  {
+   "title": "Finance Uptake",
+   "desc": "Right financing offer at the right moment"
+  }
+ ]
+}
