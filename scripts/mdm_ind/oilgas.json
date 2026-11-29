@@ -1,0 +1,138 @@
+{
+ "slug": "oilgas",
+ "label": "Oil &amp; Gas",
+ "pill": "OIL, GAS &amp; FUEL RETAIL",
+ "pill_icon": "drop",
+ "hero_icon": "drop",
+ "org": "fuel retailer",
+ "org_cap": "Fuel Retailer",
+ "ent": "motorist",
+ "ents": "motorists",
+ "title2": "for Oil &amp; Gas",
+ "tag_a": "Know Your Motorist.",
+ "chan_icons": [
+  "car",
+  "phone",
+  "truck",
+  "store",
+  "drop"
+ ],
+ "hub_icons": [
+  "drop",
+  "truck",
+  "gift",
+  "store",
+  "flame",
+  "building"
+ ],
+ "regs_short": [
+  "PDPA",
+  "PCI DSS",
+  "GDPR"
+ ],
+ "tile": "One motorist across fuel, cards, store and fleet.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "25 Million+ Customer & Fuel Card Records Processed",
+ "scale_basis": "Estimate: a national fuel retailer/NOC with loyalty app, pump-keyed numbers and fleet cards holds ~20-30M member and card records; PETRONAS Mesra links card, app and mobile-number accounts, no public member count found - https://www.mymesra.com.my/mesra-rewards",
+ "channels": [
+  {
+   "name": "Forecourt Loyalty Card",
+   "account": "Account A",
+   "usertype": "Motorist",
+   "icon_hint": "fuel"
+  },
+  {
+   "name": "Fuel Payment App",
+   "account": "Account B",
+   "usertype": "App User",
+   "icon_hint": "smartphone"
+  },
+  {
+   "name": "Fleet Fuel Card",
+   "account": "Account C",
+   "usertype": "Fleet Driver",
+   "icon_hint": "truck"
+  },
+  {
+   "name": "Convenience Store",
+   "account": "Account D",
+   "usertype": "Shopper",
+   "icon_hint": "shopping-basket"
+  },
+  {
+   "name": "Lubricants / B2B",
+   "account": "Account E",
+   "usertype": "Trade Customer",
+   "icon_hint": "building"
+  }
+ ],
+ "hub": [
+  "Retail Fuel",
+  "Fleet Cards",
+  "Loyalty Programme",
+  "Convenience Retail",
+  "Lubricants",
+  "Commercial & B2B"
+ ],
+ "pains": [
+  {
+   "title": "Fragmented Identity",
+   "desc": "Card, app and mobile number held separately"
+  },
+  {
+   "title": "Limited Visibility",
+   "desc": "Fleet and personal fuelling not linked"
+  },
+  {
+   "title": "Missed Value",
+   "desc": "Weak forecourt-to-store cross-sell"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024)",
+  "Singapore PDPA",
+  "Indonesia PDP Law 2022",
+  "PCI DSS",
+  "ISO/IEC 27001"
+ ],
+ "stats": [
+  {
+   "fact": "Gartner: poor data quality costs organisations at least US$12.9M a year on average",
+   "url": "https://www.gartner.com/en/data-analytics/topics/data-quality"
+  },
+  {
+   "fact": "Mesra allows points via physical card, Setel digital card or keyed mobile number, showing multiple identifiers per member",
+   "url": "https://www.mymesra.com.my/mesra-rewards"
+  }
+ ],
+ "tco_total_usd_m": 10,
+ "tco_reasoning": "My estimate: about 25M records plus fleet B2B hierarchies; sub-linear scaling gives roughly 30% of 33.75.",
+ "impl_team": "8-12",
+ "ops_team": "3-4",
+ "impl_months": "10-14",
+ "key_question": "When a motorist or fleet driver fuels at any station, app or card, do you know who they are and what they are worth across your entire network?",
+ "outcome": "One golden customer linking card, app, fleet and store activity to grow loyalty and basket value.",
+ "impacts": [
+  {
+   "title": "Loyalty Accuracy",
+   "desc": "Points follow one identity across card, app and number"
+  },
+  {
+   "title": "Store Cross-Sell",
+   "desc": "Link fuel visits to convenience and lubricant sales"
+  },
+  {
+   "title": "Fleet Insight",
+   "desc": "Tie drivers and vehicles to fleet account hierarchies"
+  },
+  {
+   "title": "Fraud Control",
+   "desc": "Detect card misuse and duplicate member abuse"
+  },
+  {
+   "title": "Targeted Offers",
+   "desc": "Station-level promotions from a full visit history"
+  }
+ ]
+}
