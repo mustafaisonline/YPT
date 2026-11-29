@@ -1,0 +1,138 @@
+{
+ "slug": "hospitality",
+ "label": "Hospitality",
+ "pill": "HOSPITALITY &amp; HOTELS",
+ "pill_icon": "bed",
+ "hero_icon": "bed",
+ "org": "hotel group",
+ "org_cap": "Hotel Group",
+ "ent": "guest",
+ "ents": "guests",
+ "title2": "for Hotels",
+ "tag_a": "Know Your Guest.",
+ "chan_icons": [
+  "bed",
+  "globe",
+  "gift",
+  "fork",
+  "laptop"
+ ],
+ "hub_icons": [
+  "bed",
+  "building",
+  "gift",
+  "globe",
+  "fork",
+  "users"
+ ],
+ "regs_short": [
+  "PDPA",
+  "GDPR",
+  "PCI DSS"
+ ],
+ "tile": "One guest across every stay, outlet and booking.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "50 Million+ Guest Profiles & Loyalty Records Processed",
+ "scale_basis": "Estimate: a multi-brand hotel and resort group with a loyalty programme holds tens of millions of guest profiles accumulated from stays, OTAs and direct bookings; profiles/records is the right unit. Context on duplicate guest profiles: https://www.revinate.com/blog/hotel-database-health/",
+ "channels": [
+  {
+   "name": "Property PMS",
+   "account": "Stay Profile A",
+   "usertype": "Hotel Guest",
+   "icon_hint": "bed"
+  },
+  {
+   "name": "Online Travel Agents",
+   "account": "OTA Booking B",
+   "usertype": "OTA Booker",
+   "icon_hint": "globe"
+  },
+  {
+   "name": "Loyalty Programme",
+   "account": "Member Account C",
+   "usertype": "Loyalty Member",
+   "icon_hint": "star"
+  },
+  {
+   "name": "Restaurants, Spa & Golf",
+   "account": "Outlet Account D",
+   "usertype": "Dining / Spa Guest",
+   "icon_hint": "utensils"
+  },
+  {
+   "name": "Direct Web & App",
+   "account": "Web Account E",
+   "usertype": "Direct Booker",
+   "icon_hint": "smartphone"
+  }
+ ],
+ "hub": [
+  "Property PMS",
+  "Central Reservations",
+  "Loyalty Programme",
+  "OTA & Channel Feeds",
+  "F&B and Spa POS",
+  "Events & Groups"
+ ],
+ "pains": [
+  {
+   "title": "Duplicate Guests",
+   "desc": "New profile each booking, often via masked OTA email"
+  },
+  {
+   "title": "Missed Recognition",
+   "desc": "Returning guests treated as strangers at check-in"
+  },
+  {
+   "title": "Costly Acquisition",
+   "desc": "Paying OTA commission for guests you already know"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024)",
+  "GDPR (EU guests)",
+  "Singapore PDPA",
+  "PCI DSS (payment data)",
+  "Thailand PDPA / Indonesia PDP Law"
+ ],
+ "stats": [
+  {
+   "fact": "Revinate reports about 11% of guest profiles are duplicates (about 1 in 9) and 16% lack a valid email address (vendor-reported).",
+   "url": "https://www.revinate.com/blog/hotel-database-health/"
+  },
+  {
+   "fact": "Ireckonu reports 22% of hotel guest profiles have no room stay attached (vendor-reported).",
+   "url": "https://www.hospitalitynet.org/news/4134512/ireckonu-calls-for-unification-of-fragmented-data-to-unlock-revenue-potential"
+  }
+ ],
+ "tco_total_usd_m": 14,
+ "tco_reasoning": "Estimate: 50M profiles is about 5% of 1B so licence and cloud scale down, but dozens of property PMS and OTA integrations and multi-country privacy needs hold it near 40% of the airline figure.",
+ "impl_team": "10-14",
+ "ops_team": "4-5",
+ "impl_months": "12-16",
+ "key_question": "When a guest books, checks in or dines at any property or channel, do you know who they are and what they are worth across your entire group?",
+ "outcome": "One guest golden record that powers personalised stays, direct bookings and higher loyalty value.",
+ "impacts": [
+  {
+   "title": "Personal Service",
+   "desc": "Recognise returning guests at every property"
+  },
+  {
+   "title": "More Direct Bookings",
+   "desc": "Cut OTA commission by re-marketing to known guests"
+  },
+  {
+   "title": "Loyalty Growth",
+   "desc": "Link stays and spend to the right member"
+  },
+  {
+   "title": "Higher Spend",
+   "desc": "Upsell rooms, dining and spa from one guest view"
+  },
+  {
+   "title": "Clean Marketing",
+   "desc": "No duplicate emails and accurate segments"
+  }
+ ]
+}
