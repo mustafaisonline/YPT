@@ -41,12 +41,13 @@
             setTimeout(function () { s.classList.remove('anim'); }, 900);   // fallback: never leave it half open
         }
         var x = $('[data-close]', s); if (x) x.focus({ preventScroll: true });
-        if (T) T.textContent = 'This is everything ' + plain($('#' + id).getAttribute('data-name')) + ' does. Use the tabs: overview, features, modules, concept map and dashboards.';
+        if (s.classList.contains('ps-deckmode')) { if (T) T.textContent = 'These are the slides, one per tab. Use Full screen to present them, and the arrow keys to move.'; }
+        else if (T) T.textContent = 'This is everything ' + plain($('#' + id).getAttribute('data-name')) + ' does. Use the tabs: overview, features, modules, concept map and dashboards.';
     }
 
     function closeSheet() {
         if (!open) return;
-        var s = open; open = null; if (s._lb && s._lb.isOpen()) $('.ps-lb', s).hidden = true;
+        var s = open; if (s.classList.contains('ps-fs')) setFs(s, false); open = null; if (s._lb && s._lb.isOpen()) $('.ps-lb', s).hidden = true;
         function done() { s.hidden = true; s.classList.remove('closing', 'anim', 'from'); backdrop.hidden = true; document.body.classList.remove('ps-lock'); setInert(false); if (trigger && trigger.focus) trigger.focus({ preventScroll: true }); }
         if (REDUCED) { done(); return; }
         s.classList.add('closing'); setTimeout(done, 240);
@@ -55,6 +56,8 @@
     document.addEventListener('click', function (e) {
         var b = e.target.closest('[data-open]');
         if (b) { e.preventDefault(); openSheet(b.getAttribute('data-open'), b); return; }
+        var fsb = e.target.closest('[data-fs]'); if (fsb) { var sh = fsb.closest('.ps'); setFs(sh, !sh.classList.contains('ps-fs')); return; }
+        var go = e.target.closest('[data-dgo]'); if (go) { stepDeck(go.closest('.ps'), +go.getAttribute('data-dgo')); return; }
         if (e.target.closest('[data-close]')) { closeSheet(); return; }
         if (e.target === backdrop) { closeSheet(); return; }
         var ps = e.target.closest('.ps');
@@ -65,6 +68,11 @@
         if (!open) return;
         var L = open._lb && open._lb.isOpen() ? open._lb : null;
         if (L && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); L.step(e.key === 'ArrowRight' ? 1 : -1); return; }
+        if (open.classList.contains('ps-deckmode') && !L) {
+            if (e.key === 'Escape' && open.classList.contains('ps-fs')) { e.preventDefault(); setFs(open, false); return; }
+            if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); setFs(open, !open.classList.contains('ps-fs')); return; }
+            if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.closest('.ps-tabs')) { e.preventDefault(); stepDeck(open, e.key === 'ArrowRight' ? 1 : -1); return; }
+        }
         if (e.key === 'Escape') { e.preventDefault(); if (L) L.close(); else closeSheet(); return; }
         if (e.key === 'Tab') {   // keep focus inside the sheet
             var f = $$('button:not([disabled]), a[href], [tabindex="0"]', L ? $('.ps-lb', open) : open).filter(function (el) { return el.offsetParent !== null && !el.closest('[hidden]'); });
@@ -74,6 +82,22 @@
             else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
         }
     });
+
+    // ---------- Slide decks (a product whose tabs are slides): previous / next and full screen
+    function stepDeck(s, d) {
+        var tabs = $$('.ps-tabs [role="tab"]', s), cur = 0;
+        tabs.forEach(function (x, i) { if (x.getAttribute('aria-selected') === 'true') cur = i; });
+        var n = tabs[(cur + d + tabs.length) % tabs.length];
+        showTab(s, n.getAttribute('data-tab'));
+        if (n.scrollIntoView) n.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    function setFs(s, on) {
+        s.classList.toggle('ps-fs', on);
+        $$('[data-fs]', s).forEach(function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); var l = $('span', b); if (l) l.textContent = on ? 'Exit full screen' : 'Full screen'; });
+        if (on) { if (s.requestFullscreen && !document.fullscreenElement) { try { var r = s.requestFullscreen(); if (r && r.catch) r.catch(function () {}); } catch (x) {} } }
+        else if (document.fullscreenElement && document.exitFullscreen) { try { var q = document.exitFullscreen(); if (q && q.catch) q.catch(function () {}); } catch (x) {} }
+    }
+    document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && open && open.classList.contains('ps-fs')) setFs(open, false); });
 
     // ---------- Tabs
     function showTab(s, key) {

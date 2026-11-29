@@ -31,6 +31,7 @@ ICONS = {
     'wholesale': '<path d="M12 18h24l-2 20H14z"/><path d="M18 18v-4a6 6 0 0 1 12 0v4"/>',
     'world': '<circle cx="24" cy="24" r="15"/><path d="M9 24h30M24 9c-8 8-8 22 0 30M24 9c8 8 8 22 0 30"/>',
     'ims': '<path d="M14 8h16l6 6v26H14z"/><path d="M30 8v6h6"/><path d="M19 29l4 4 8-9"/>',
+    'mdm': '<circle cx="24" cy="24" r="6"/><circle cx="9" cy="12" r="3.5"/><circle cx="39" cy="12" r="3.5"/><circle cx="9" cy="36" r="3.5"/><circle cx="39" cy="36" r="3.5"/><path d="M12 14l8 6M36 14l-8 6M12 34l8-6M36 34l-8-6"/>',
     'staff': '<path d="M7 14h13v20H7zM28 14h13v20H28z"/><path d="M22 24h4M25 21l3 3-3 3"/>',
     'ecard': '<rect x="7" y="12" width="34" height="24" rx="4"/><circle cx="18" cy="22" r="4"/><path d="M26 20h10M26 26h8M12 31h24"/>',
     'nexus': '<path d="M24 10l18 8-18 8-18-8z"/><path d="M14 23v8c4 4 16 4 20 0v-8M42 18v10"/>',
@@ -59,6 +60,8 @@ P = [
          say='I walk each move through, from the request to the first day, so no one is left wondering what comes next.', feats=['Transfer requests', 'Matching and approvals', 'Audit trail'], full=True,
          draft=['Transfer requests with reasons', 'Manager and HR approvals', 'Handover checklist', 'Transfer history per person', 'Notifications to everyone involved', 'Reports by team and site'],
          art='<rect x="16" y="24" width="64" height="84" rx="12" fill="#fff" opacity=".92"/><rect x="160" y="24" width="64" height="84" rx="12" fill="#fff" opacity=".92"/>' + ''.join(f'<rect x="{x}" y="{y}" width="12" height="12" rx="3" fill="#c9bdf7"/>' for x in (26, 44, 62) for y in (36, 56)) + ''.join(f'<rect x="{x}" y="{y}" width="12" height="12" rx="3" fill="#c9bdf7"/>' for x in (170, 188, 206) for y in (36, 56)) + '<path d="M86 66h68" stroke="#7a4cf0" stroke-width="4" stroke-linecap="round"/><path d="M146 56l12 10-12 10" stroke="#7a4cf0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="mv"><circle cx="120" cy="50" r="11" fill="#f28a1e"/><rect x="109" y="64" width="22" height="22" rx="9" fill="#f28a1e"/></g>'),
+    dict(id='mdm', cat='agentic', deck=True, short='Customer MDM for Airlines', n='05', name='Master Data Management (MDM) &amp; Golden Record for Airlines', tag='Find your customer. Build a single, trusted view.', ag='vera', who='Siti', role='Discovery', c='#2b3a9e', cd='#1f2b78', soft='#e8eafc',
+         say='I start with the customer. One person, many accounts: I help an airline see them as one.', feats=['Single customer view', 'Golden record', 'Lower cost of ownership'], full=True, draft=[], art=''),
 ]
 
 # --------------------------------------------------------------------------------------------- wholesale & retail: real content
@@ -400,7 +403,47 @@ def agent_or_icon(p):
     return f'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[p["id"]]}</svg>'
 
 
+DECK = [
+    ('01-cover', 'Cover', 'Master Data Management and Golden Record for Airlines', 'Title slide: Master Data Management (MDM) and Golden Record for Airlines. Find your customer. Build a single, trusted view. A customer intelligence solution by Your Partner Technologies.'),
+    ('02-problem', 'The problem', 'One customer, multiple identities', 'The problem: one customer, multiple identities, an invisible opportunity. A traveller meets the airline through flights, a mobile app, loyalty, a website and hotels or holidays, each under a different account, so the same person is treated as different people. Three results: fragmented identity, limited visibility and missed value. The key question: do you know their true identity, relationship and value across your entire airline business?'),
+    ('03-solution', 'The solution', 'A single customer view', 'The solution: a Single Customer View across the entire airline business. Flights, hotels and holidays, retail and lifestyle, fintech and payments, food onboard, and loyalty and rewards all feed one golden record. Unify identities, a customer 360 degree profile, real-time recognition at every touchpoint, and an enterprise-ready platform that is scalable, secure and compliant (for example PDPA and GDPR).'),
+    ('04-impact', 'Business impact', 'Recognise the customer, unlock greater value', 'The business impact: turn a fragmented customer journey into a connected, personalised and higher-value relationship. Grow revenue, increase loyalty, reduce churn, improve operations and maximise customer value. The outcome is a known, valued and consistently recognised customer across your entire airline business.'),
+    ('05-investment-tco', 'Investment and TCO', 'Enterprise customer MDM, five-year cost benchmark', 'Investment and total cost of ownership: a five-year cost benchmark for enterprise customer MDM designed for one billion or more customer transactions and records processed. Leading platforms are compared, with an expected five-year total cost of ownership of 33.75 million US dollars, split across software licences, implementation, cloud infrastructure and operations, plus the team needed and an 18 to 24 month implementation.'),
+    ('06-ypt-offering', 'YPT offering', 'The YPT advantage: enterprise MDM at a much lower cost', 'The YPT offering: enterprise MDM at a much lower total cost of ownership for the same one billion or more customer transactions and records. Five-year cost falls from 33.75 million to 8.875 million US dollars, about 74 percent lower, with no software licence cost, lower implementation and lower operations through the YPT BPO operations centre in Pakistan. Delivery model: a 2 to 3 month proof of concept and a 6 month implementation.'),
+    ('07-thank-you', 'Thank you', 'Thank you, and how to reach us', 'Thank you for your time and consideration. Partner, build, deliver and create value. Contact Your Partner Technologies by website, email, phone or at the Kuala Lumpur office.'),
+]
+
+
+def deck_sheet(p):
+    n = len(DECK)
+    tabs = [('overview' if i == 0 else f'slide-{i + 1}', lab) for i, (_, lab, _, _) in enumerate(DECK)]
+    tb = ''.join(f'<button type="button" role="tab" id="ps-{p["id"]}-t-{k}" aria-controls="ps-{p["id"]}-p-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}" data-tab="{k}"><span class="ps-tn">{i + 1}</span> {lab}</button>' for i, (k, lab) in enumerate(tabs))
+    arr = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
+    fs = '<button type="button" class="ps-dbtn ps-fsbtn" data-fs aria-pressed="false"><svg class="i-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Full screen</span></button>'
+    pn = ''
+    for i, ((f, lab, title, alt), (k, _)) in enumerate(zip(DECK, tabs)):
+        pn += (f'<div class="ps-panel" role="tabpanel" id="ps-{p["id"]}-p-{k}" aria-labelledby="ps-{p["id"]}-t-{k}" data-tab="{k}"{"" if i == 0 else " hidden"} tabindex="0">'
+               f'<div class="ps-deck"><figure class="ps-slide"><img src="img/products/mdm/{f}.jpg" alt="{alt}" width="1920" height="1080"{"" if i == 0 else " loading=\"lazy\""}></figure>'
+               f'<div class="ps-deckbar"><button type="button" class="ps-dbtn" data-dgo="-1" aria-label="Previous slide">{arr("M15 5l-7 7 7 7")}<span>Previous</span></button>'
+               f'<span class="ps-dcount" aria-live="polite"><b>{i + 1}</b> of {n} · {title}</span>'
+               f'<button type="button" class="ps-dbtn" data-dgo="1" aria-label="Next slide"><span>Next</span>{arr("M9 5l7 7-7 7")}</button>{fs}</div></div></div>')
+    return f'''
+<div class="ps ps-deckmode" id="ps-{p['id']}" role="dialog" aria-modal="true" aria-labelledby="ps-{p['id']}-title" hidden style="--c:{p['c']};--cd:{p['cd']};--soft:{p['soft']}">
+  <div class="ps-sheet">
+    <header class="ps-head">
+      <span class="ps-agent">{agent_or_icon(p)}</span>
+      <div class="ps-ht"><p class="mono">{CATLABEL[p['cat']]} · Built with {p['who']}, {p['role']}</p><h2 id="ps-{p['id']}-title">{p['name']}</h2><p class="ps-tag">{p['tag']}</p></div>
+      <a class="btn ps-demo" href="contact.html">Ask for a demo <span class="arr">→</span></a>
+      <button type="button" class="ps-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div class="ps-tabs" role="tablist" aria-label="Slides">{tb}</div>
+    <div class="ps-body">{pn}</div>
+  </div>
+</div>'''
+
+
 def sheet(p):
+    if p.get('deck'): return deck_sheet(p)
     use(p['id']) if p['id'] in DATASETS else None
     tabs = [('overview', 'Overview'), ('features', 'Features')]
     if p.get('full'): tabs += [('modules', 'Modules'), ('ontology', 'Concept map'), ('dash', DASHTAB), ('shots', 'Screenshots')]
@@ -459,7 +502,7 @@ main = f'''<main>
             <div>
                 <p class="mono eyebrow"><i></i>Products</p>
                 <h1 class="h1">Products <span class="hl">built for you.</span></h1>
-                <p class="lede">Two ready-to-use products and four agentic AI products built by the YPT agent team. Pick an icon to open the product and see everything it does.</p>
+                <p class="lede">Two ready-to-use products and five agentic AI products built by the YPT agent team. Pick an icon to open the product and see everything it does.</p>
             </div>
             <div class="guide-bubble" id="guide-bubble">
                 <span class="gb-ag" data-ag="guide"></span>
