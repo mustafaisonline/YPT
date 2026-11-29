@@ -1,0 +1,138 @@
+{
+ "slug": "retail",
+ "label": "Retail",
+ "pill": "RETAIL &amp; E-COMMERCE",
+ "pill_icon": "store",
+ "hero_icon": "store",
+ "org": "retailer",
+ "org_cap": "Retailer",
+ "ent": "shopper",
+ "ents": "shoppers",
+ "title2": "for Retailers",
+ "tag_a": "Know Your Shopper.",
+ "chan_icons": [
+  "store",
+  "cart",
+  "gift",
+  "phone",
+  "tag"
+ ],
+ "hub_icons": [
+  "store",
+  "cart",
+  "gift",
+  "phone",
+  "tag",
+  "headset"
+ ],
+ "regs_short": [
+  "PDPA",
+  "GDPR",
+  "CCPA"
+ ],
+ "tile": "One shopper across store, web, app and loyalty.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "50 Million+ Shopper Profiles & Records Processed",
+ "scale_basis": "Estimate: a large omnichannel retailer holds tens of millions of loyalty, e-commerce and POS profiles; one grocery chain showed more customers than the national population before dedup. https://amperity.com/customers/grocery-store-chain",
+ "channels": [
+  {
+   "name": "In-Store POS",
+   "account": "Receipt A",
+   "usertype": "Walk-in Shopper",
+   "icon_hint": "store"
+  },
+  {
+   "name": "E-Commerce",
+   "account": "Account B",
+   "usertype": "Online Buyer",
+   "icon_hint": "shopping-cart"
+  },
+  {
+   "name": "Loyalty Program",
+   "account": "Member C",
+   "usertype": "Loyalty Member",
+   "icon_hint": "award"
+  },
+  {
+   "name": "Mobile App",
+   "account": "Profile D",
+   "usertype": "App Shopper",
+   "icon_hint": "smartphone"
+  },
+  {
+   "name": "Marketplace & Social",
+   "account": "Handle E",
+   "usertype": "Marketplace Buyer",
+   "icon_hint": "globe"
+  }
+ ],
+ "hub": [
+  "In-Store POS",
+  "E-Commerce",
+  "Loyalty Program",
+  "Mobile App",
+  "Marketplaces",
+  "Customer Service"
+ ],
+ "pains": [
+  {
+   "title": "Duplicate Profiles",
+   "desc": "One shopper appears as many across channels"
+  },
+  {
+   "title": "Blind Personalisation",
+   "desc": "Offers ignore total spend and preferences"
+  },
+  {
+   "title": "Wasted Marketing",
+   "desc": "Same person targeted several times"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024)",
+  "Singapore PDPA",
+  "GDPR",
+  "CCPA/CPRA",
+  "PCI DSS"
+ ],
+ "stats": [
+  {
+   "fact": "A grocery chain's CRM showed more customers than the country's population; after dedup, personalised campaigns added millions in revenue (vendor-reported)",
+   "url": "https://amperity.com/customers/grocery-store-chain"
+  },
+  {
+   "fact": "Duplicate profiles waste marketing spend and weaken personalisation (vendor view)",
+   "url": "https://www.moengage.com/blog/achieving-a-true-single-customer-view-with-moengage-unified-identity/"
+  }
+ ],
+ "tco_total_usd_m": 20,
+ "tco_reasoning": "Estimate: 50M+ profiles but lighter regulatory integration than banking; about 60 percent of the airline cost.",
+ "impl_team": "10-14",
+ "ops_team": "4-5",
+ "impl_months": "12-16",
+ "key_question": "When a shopper buys in store, online or in the app, do you know it is the same person and what they are worth to you?",
+ "outcome": "One golden shopper profile that connects every purchase and channel for personalisation and loyalty.",
+ "impacts": [
+  {
+   "title": "Personalisation",
+   "desc": "Relevant offers from the full purchase history"
+  },
+  {
+   "title": "Loyalty Lift",
+   "desc": "One member identity across store, web and app"
+  },
+  {
+   "title": "Marketing Efficiency",
+   "desc": "Stop duplicate sends and wasted ad spend"
+  },
+  {
+   "title": "Basket Growth",
+   "desc": "Cross-channel recommendations lift spend per shopper"
+  },
+  {
+   "title": "Consent Control",
+   "desc": "Single consent record honoured everywhere"
+  }
+ ]
+}

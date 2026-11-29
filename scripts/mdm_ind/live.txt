@@ -1,3 +1,4 @@
 banking
 insurance
 telecom
+retail
