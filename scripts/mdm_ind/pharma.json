@@ -1,0 +1,138 @@
+{
+ "slug": "pharma",
+ "label": "Pharma &amp; Life Sciences",
+ "pill": "PHARMA &amp; LIFE SCIENCES",
+ "pill_icon": "flask",
+ "hero_icon": "flask",
+ "org": "pharma company",
+ "org_cap": "Pharma Company",
+ "ent": "HCP",
+ "ents": "HCPs",
+ "title2": "for Pharma",
+ "tag_a": "Know Your HCP.",
+ "chan_icons": [
+  "users",
+  "stetho",
+  "doc",
+  "heart",
+  "globe"
+ ],
+ "hub_icons": [
+  "users",
+  "stetho",
+  "flask",
+  "heart",
+  "shield",
+  "doc"
+ ],
+ "regs_short": [
+  "PDPA",
+  "GDPR",
+  "HIPAA"
+ ],
+ "tile": "One HCP and patient view across CRM, trials and support.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "15 Million+ HCP, HCO & Patient Records Managed",
+ "scale_basis": "Estimate: a top-20 pharma with 50+ country affiliates holds several million HCP/HCO records plus patient-program and customer records (records, not transactions, is the right unit); vendor context at https://www.veeva.com/eu/resources/navigating-customer-data-fragmentation-in-biopharma/",
+ "channels": [
+  {
+   "name": "Field Sales CRM",
+   "account": "Rep Account A",
+   "usertype": "Prescriber HCP",
+   "icon_hint": "stethoscope"
+  },
+  {
+   "name": "Medical Affairs",
+   "account": "MSL Account B",
+   "usertype": "Key Opinion Leader",
+   "icon_hint": "microscope"
+  },
+  {
+   "name": "Clinical Trials",
+   "account": "Investigator Account C",
+   "usertype": "Trial Investigator",
+   "icon_hint": "flask"
+  },
+  {
+   "name": "Patient Support Programs",
+   "account": "Patient Account D",
+   "usertype": "Enrolled Patient",
+   "icon_hint": "heart"
+  },
+  {
+   "name": "Digital & Events",
+   "account": "Portal Account E",
+   "usertype": "Webinar Attendee",
+   "icon_hint": "laptop"
+  }
+ ],
+ "hub": [
+  "Commercial CRM",
+  "Medical Affairs",
+  "Clinical Operations",
+  "Patient Services",
+  "Pharmacovigilance",
+  "Market Access"
+ ],
+ "pains": [
+  {
+   "title": "Fragmented HCP Identity",
+   "desc": "One doctor, many records across CRM, medical and trials"
+  },
+  {
+   "title": "Compliance Exposure",
+   "desc": "Spend and consent cannot be tied to one HCP"
+  },
+  {
+   "title": "Wasted Engagement",
+   "desc": "Duplicate calls and mistargeted campaigns"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024)",
+  "GDPR",
+  "Singapore PDPA",
+  "HIPAA (US patient data)",
+  "ICH-GCP / MDA & NPRA pharmacovigilance rules"
+ ],
+ "stats": [
+  {
+   "fact": "Veeva cites poor-quality, fragmented customer data costing organisations nearly US$13M a year (general figure, vendor-published; Gartner-derived).",
+   "url": "https://www.veeva.com/eu/resources/navigating-customer-data-fragmentation-in-biopharma/"
+  },
+  {
+   "fact": "A global pharma cut data change request processing from 40 days to a few hours after consolidating HCP/HCO master data (vendor case study).",
+   "url": "https://www.veeva.com/wp-content/uploads/2019/11/OpenData_CaseStudy.pdf"
+  }
+ ],
+ "tco_total_usd_m": 14,
+ "tco_reasoning": "Estimate: about 15M records is far below 1B so licence and cloud fall sharply, but fixed costs for HCP/HCO hierarchy modelling, validated-system compliance and many country integrations keep it near 40% of airline.",
+ "impl_team": "10-14",
+ "ops_team": "4-5",
+ "impl_months": "12-16",
+ "key_question": "When an HCP engages through any rep, medical liaison, trial or event, do you know their single identity, influence and compliance history across your entire company?",
+ "outcome": "One trusted HCP and patient golden record powering compliant, targeted engagement in every market.",
+ "impacts": [
+  {
+   "title": "Smarter Targeting",
+   "desc": "Call plans built on one complete view of each HCP"
+  },
+  {
+   "title": "Aggregate Spend",
+   "desc": "Transparent payments reporting per HCP, audit ready"
+  },
+  {
+   "title": "Faster Launches",
+   "desc": "Clean master data speeds new product go-to-market"
+  },
+  {
+   "title": "Consent Control",
+   "desc": "Opt-ins and withdrawals honoured across all systems"
+  },
+  {
+   "title": "Lower Admin",
+   "desc": "Fewer manual data change requests and reconciliations"
+  }
+ ]
+}
