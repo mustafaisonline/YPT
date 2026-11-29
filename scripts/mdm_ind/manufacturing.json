@@ -1,0 +1,138 @@
+{
+ "slug": "manufacturing",
+ "label": "Manufacturing",
+ "pill": "MANUFACTURING &amp; INDUSTRIAL",
+ "pill_icon": "factory",
+ "hero_icon": "factory",
+ "org": "manufacturer",
+ "org_cap": "Manufacturer",
+ "ent": "customer",
+ "ents": "customers",
+ "title2": "for Manufacturers",
+ "tag_a": "Know Your Customer.",
+ "chan_icons": [
+  "building",
+  "globe",
+  "users",
+  "gear",
+  "cart"
+ ],
+ "hub_icons": [
+  "building",
+  "globe",
+  "users",
+  "gear",
+  "box",
+  "shield"
+ ],
+ "regs_short": [
+  "PDPA",
+  "GDPR",
+  "ISO 8000"
+ ],
+ "tile": "One customer, dealer and distributor view.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "5 Million+ Customer, Dealer & Partner Records Managed",
+ "scale_basis": "Estimate: a large industrial manufacturer with global distributor and dealer networks holds low millions of B2B accounts, contacts, installed-base and service records; records, not transactions, is the right unit. No single public source; TCS notes dealer-network MDM scope. https://www.tcs.com/insights/blogs/enhancing-dealer-network-management-with-master-data-management",
+ "channels": [
+  {
+   "name": "Direct Sales (ERP)",
+   "account": "Account A",
+   "usertype": "Key Account",
+   "icon_hint": "factory"
+  },
+  {
+   "name": "Distributor Portal",
+   "account": "Account B",
+   "usertype": "Distributor",
+   "icon_hint": "network"
+  },
+  {
+   "name": "Dealer Network",
+   "account": "Account C",
+   "usertype": "Authorised Dealer",
+   "icon_hint": "store"
+  },
+  {
+   "name": "Aftermarket & Service",
+   "account": "Account D",
+   "usertype": "Service Customer",
+   "icon_hint": "wrench"
+  },
+  {
+   "name": "Spare Parts eCommerce",
+   "account": "Account E",
+   "usertype": "Online Buyer",
+   "icon_hint": "cart"
+  }
+ ],
+ "hub": [
+  "Direct Sales",
+  "Distribution",
+  "Dealer Network",
+  "Aftermarket Service",
+  "Spare Parts",
+  "Warranty & Support"
+ ],
+ "pains": [
+  {
+   "title": "Fragmented Accounts",
+   "desc": "One buyer appears under many legal entities"
+  },
+  {
+   "title": "Blind Channel View",
+   "desc": "Direct and dealer sales to same buyer unseen"
+  },
+  {
+   "title": "Lost Aftermarket",
+   "desc": "Installed base not linked to the owner"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024)",
+  "GDPR",
+  "ISO 8000 (data quality)",
+  "Sanctions / AML screening of counterparties",
+  "Export control rules (e.g. US EAR)"
+ ],
+ "stats": [
+  {
+   "fact": "51% of ~1,900 manufacturing executives call data quality critical in MRO operations (adjacent master-data evidence, not customer data).",
+   "url": "https://www.ibtimes.co.uk/hidden-costs-manufacturing-poor-mro-data-1791776"
+  },
+  {
+   "fact": "BDO: manufacturers turn to MDM to fix data quality problems across customer, product and supplier data.",
+   "url": "https://www.bdo.com/digital/insights/analytics/manufacturers-look-to-master-data-management"
+  }
+ ],
+ "tco_total_usd_m": 9,
+ "tco_reasoning": "My estimate: millions of B2B records but complex hierarchies and ERP integrations; sub-linear scaling from 33.75 gives roughly 8-10.",
+ "impl_team": "8-12",
+ "ops_team": "3-4",
+ "impl_months": "10-14",
+ "key_question": "When a buyer orders through a distributor, dealer or direct, do you know the real company behind it, its hierarchy and its installed base?",
+ "outcome": "A single golden account links every legal entity, channel and installed asset, so sales, service and credit see one customer.",
+ "impacts": [
+  {
+   "title": "Channel Clarity",
+   "desc": "See total spend across direct, distributor and dealer"
+  },
+  {
+   "title": "Aftermarket Revenue",
+   "desc": "Link installed assets to owners for parts and service"
+  },
+  {
+   "title": "Hierarchy Insight",
+   "desc": "Roll up subsidiaries to ultimate parent for pricing"
+  },
+  {
+   "title": "Risk Screening",
+   "desc": "One identity for sanctions and credit checks"
+  },
+  {
+   "title": "Faster Quoting",
+   "desc": "Clean account data speeds quotes and order entry"
+  }
+ ]
+}
