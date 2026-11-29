@@ -97,6 +97,16 @@
         if (on) { if (s.requestFullscreen && !document.fullscreenElement) { try { var r = s.requestFullscreen(); if (r && r.catch) r.catch(function () {}); } catch (x) {} } }
         else if (document.fullscreenElement && document.exitFullscreen) { try { var q = document.exitFullscreen(); if (q && q.catch) q.catch(function () {}); } catch (x) {} }
     }
+    // slides are drawn on a fixed 1920 x 1080 stage; scale it to the room it has (sheet or full screen)
+    function fitDeck(fit) {
+        var box = fit.parentNode, W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+        var w = Math.min(W, H * 16 / 9), h = w * 9 / 16;
+        fit.style.width = Math.floor(w) + 'px'; fit.style.height = Math.floor(h) + 'px';
+        var st = fit.firstElementChild; if (st) st.style.setProperty('--s', (w / 1920).toFixed(5));
+    }
+    var DRO = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { var f = $('.dk-fit', e.target); if (f) fitDeck(f); }); }) : null;
+    $$('.ps-slide').forEach(function (f) { if (DRO) DRO.observe(f); });
+    window.addEventListener('resize', function () { $$('.dk-fit').forEach(fitDeck); });
     document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && open && open.classList.contains('ps-fs')) setFs(open, false); });
 
     // ---------- Tabs

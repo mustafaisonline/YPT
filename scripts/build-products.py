@@ -19,7 +19,7 @@ head = head.replace('<title>The YPT Agents | Character Design</title>', '<title>
 head = head.replace('<a href="agents.html" class="on">', '<a href="agents.html">')
 head = head.replace('<a href="products.html">', '<a href="products.html" class="on">')
 head = head.replace('<a class="btn btn--solid" href="index.html">See them on the homepage <span class="arr">→</span></a>', '<a class="btn btn--solid" href="contact.html">Talk to us <span class="arr">→</span></a>')
-head = head.replace('</head>', '    <link rel="stylesheet" href="css/products.css?v=1">\n</head>', 1)
+head = head.replace('</head>', '    <link rel="stylesheet" href="css/products.css?v=2">\n    <link rel="stylesheet" href="css/mdm-deck.css?v=5">\n</head>', 1)
 foot = foot.replace('<script type="module" src="js/agents3d.js', '<script src="js/products.js?v=1" defer></script>\n<script type="module" src="js/agents3d.js', 1)
 
 CK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
@@ -420,13 +420,16 @@ def deck_sheet(p):
     tb = ''.join(f'<button type="button" role="tab" id="ps-{p["id"]}-t-{k}" aria-controls="ps-{p["id"]}-p-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}" data-tab="{k}"><span class="ps-tn">{i + 1}</span> {lab}</button>' for i, (k, lab) in enumerate(tabs))
     arr = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
     fs = '<button type="button" class="ps-dbtn ps-fsbtn" data-fs aria-pressed="false"><svg class="i-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Full screen</span></button>'
+    import products_mdm_deck as MD
+    html = MD.slides()
     pn = ''
-    for i, ((f, lab, title, alt), (k, _)) in enumerate(zip(DECK, tabs)):
+    for i, ((f, lab, title, alt), (k, _), body) in enumerate(zip(DECK, tabs, html)):
         pn += (f'<div class="ps-panel" role="tabpanel" id="ps-{p["id"]}-p-{k}" aria-labelledby="ps-{p["id"]}-t-{k}" data-tab="{k}"{"" if i == 0 else " hidden"} tabindex="0">'
-               f'<div class="ps-deck"><figure class="ps-slide"><img src="img/products/mdm/{f}.jpg" alt="{alt}" width="1920" height="1080"{"" if i == 0 else " loading=\"lazy\""}></figure>'
+               f'<div class="ps-deck"><figure class="ps-slide"><div class="dk-fit" role="group" aria-label="Slide {i + 1} of {n}: {title}"><div class="dk dk-s">{body}</div></div></figure>'
                f'<div class="ps-deckbar"><button type="button" class="ps-dbtn" data-dgo="-1" aria-label="Previous slide">{arr("M15 5l-7 7 7 7")}<span>Previous</span></button>'
                f'<span class="ps-dcount" aria-live="polite"><b>{i + 1}</b> of {n} · {title}</span>'
                f'<button type="button" class="ps-dbtn" data-dgo="1" aria-label="Next slide"><span>Next</span>{arr("M9 5l7 7-7 7")}</button>{fs}</div></div></div>')
+    pn = MD.DEFS + pn
     return f'''
 <div class="ps ps-deckmode" id="ps-{p['id']}" role="dialog" aria-modal="true" aria-labelledby="ps-{p['id']}-title" hidden style="--c:{p['c']};--cd:{p['cd']};--soft:{p['soft']}">
   <div class="ps-sheet">
