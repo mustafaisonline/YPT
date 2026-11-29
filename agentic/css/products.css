@@ -290,3 +290,15 @@ a.ps-ready:hover, a.ps-ready:focus-visible { transform: translateY(-2px); box-sh
     .ps-dcount { order: -1; flex-basis: 100%; text-align: center; font-size: 13px; }
     .ps-tabs button .ps-tn { display: none; }
 }
+
+/* phones held sideways, full screen: a slim column of round buttons on the right edge */
+@media (max-height: 560px) and (orientation: landscape) {
+    .ps-fs .ps-deckbar { left: auto; right: max(10px, env(safe-area-inset-right)); top: 50%; bottom: auto; transform: translateY(-50%); flex-direction: column; flex-wrap: nowrap; gap: 8px; padding: 8px 6px; border-radius: 28px; max-width: none; }
+    .ps-fs .ps-dcount { order: 0; flex-basis: auto; max-width: none; font-size: 0; text-align: center; line-height: 1; }
+    .ps-fs .ps-dcount b { font-size: 15px; }
+    .ps-fs .ps-dcount::after { content: "/" attr(data-n); font-size: 12px; color: rgba(255, 255, 255, 0.7); }
+    .ps-fs .ps-dbtn span { display: none; }
+    .ps-fs .ps-dbtn { width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%; }
+    .ps-fs .ps-dbtn svg { width: 20px; height: 20px; }
+    .ps-fs .ps-deckbar [data-dgo="-1"] { order: -1; } .ps-fs .ps-deckbar [data-dgo="1"] { order: 1; } .ps-fs .ps-fsbtn { order: 2; }
+}

@@ -19,7 +19,7 @@ head = head.replace('<title>The YPT Agents | Character Design</title>', '<title>
 head = head.replace('<a href="agents.html" class="on">', '<a href="agents.html">')
 head = head.replace('<a href="products.html">', '<a href="products.html" class="on">')
 head = head.replace('<a class="btn btn--solid" href="index.html">See them on the homepage <span class="arr">→</span></a>', '<a class="btn btn--solid" href="contact.html">Talk to us <span class="arr">→</span></a>')
-head = head.replace('</head>', '    <link rel="stylesheet" href="css/products.css?v=3">\n    <link rel="stylesheet" href="css/mdm-deck.css?v=10">\n</head>', 1)
+head = head.replace('</head>', '    <link rel="stylesheet" href="css/products.css?v=4">\n    <link rel="stylesheet" href="css/mdm-deck.css?v=10">\n</head>', 1)
 foot = foot.replace('<script type="module" src="js/agents3d.js', '<script src="js/products.js?v=1" defer></script>\n<script type="module" src="js/agents3d.js', 1)
 
 CK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
@@ -427,7 +427,7 @@ def deck_sheet(p):
         pn += (f'<div class="ps-panel" role="tabpanel" id="ps-{p["id"]}-p-{k}" aria-labelledby="ps-{p["id"]}-t-{k}" data-tab="{k}"{"" if i == 0 else " hidden"} tabindex="0">'
                f'<div class="ps-deck"><figure class="ps-slide"><div class="dk-fit" role="group" aria-label="Slide {i + 1} of {n}: {title}"><div class="dk dk-s">{body}</div></div></figure>'
                f'<div class="ps-deckbar"><button type="button" class="ps-dbtn" data-dgo="-1" aria-label="Previous slide">{arr("M15 5l-7 7 7 7")}<span>Previous</span></button>'
-               f'<span class="ps-dcount" aria-live="polite"><b>{i + 1}</b> of {n} · {title}</span>'
+               f'<span class="ps-dcount" data-n="{n}" aria-live="polite"><b>{i + 1}</b> of {n} · {title}</span>'
                f'<button type="button" class="ps-dbtn" data-dgo="1" aria-label="Next slide"><span>Next</span>{arr("M9 5l7 7-7 7")}</button>{fs}</div><p class="ps-rotate">Tip: turn your phone sideways and tap Full screen for a bigger view.</p></div></div>')
     pn = MD.DEFS + pn
     return f'''
