@@ -45,6 +45,21 @@
         else if (T) T.textContent = 'This is everything ' + plain($('#' + id).getAttribute('data-name')) + ' does. Use the tabs: overview, features, modules, concept map and dashboards.';
     }
 
+    // industry decks are separate files, fetched the first time their tile is opened
+    var loading = {};
+    function openLazy(b) {
+        var id = b.getAttribute('data-open'), url = b.getAttribute('data-lazy');
+        if ($('#ps-' + id) || !url) { openSheet(id, b); return; }
+        if (loading[id]) return; loading[id] = 1; b.classList.add('pt-loading');
+        fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+            document.body.insertAdjacentHTML('beforeend', h);
+            var s = $('#ps-' + id); initSheet(s);
+            $$('.ps-slide', s).forEach(function (f) { if (DRO) DRO.observe(f); });
+            openSheet(id, b);
+        }).catch(function () { if (T) T.textContent = 'That deck did not load. Check the connection and try again.'; })
+          .then(function () { loading[id] = 0; b.classList.remove('pt-loading'); });
+    }
+
     function closeSheet() {
         if (!open) return;
         var s = open; if (s.classList.contains('ps-fs')) setFs(s, false); open = null; if (s._lb && s._lb.isOpen()) $('.ps-lb', s).hidden = true;
@@ -55,7 +70,7 @@
 
     document.addEventListener('click', function (e) {
         var b = e.target.closest('[data-open]');
-        if (b) { e.preventDefault(); openSheet(b.getAttribute('data-open'), b); return; }
+        if (b) { e.preventDefault(); openLazy(b); return; }
         var fsb = e.target.closest('[data-fs]'); if (fsb) { var sh = fsb.closest('.ps'); setFs(sh, !sh.classList.contains('ps-fs')); return; }
         var go = e.target.closest('[data-dgo]'); if (go) { stepDeck(go.closest('.ps'), +go.getAttribute('data-dgo')); return; }
         if (e.target.closest('[data-close]')) { closeSheet(); return; }
@@ -120,7 +135,7 @@
         $$('.ps-panel', s).forEach(function (p) { p.hidden = p.getAttribute('data-tab') !== key; });
         var body = $('.ps-body', s); if (body) { body.style.scrollBehavior = 'auto'; body.scrollTop = 0; body.style.scrollBehavior = ''; }
     }
-    $$('.ps').forEach(function (s) {
+    function initSheet(s) {
         var tabs = $$('.ps-tabs [role="tab"]', s);
         tabs.forEach(function (t, i) {
             t.addEventListener('click', function () { showTab(s, t.getAttribute('data-tab')); });
@@ -188,9 +203,11 @@
         });
         svg.addEventListener('click', function () { pick(null); });
         pick(null);
-    });
+    }
+    $$('.ps').forEach(initSheet);
 
     // open from a link such as products.html#wholesale
     var h = (location.hash || '').slice(1);
     if (h && $('#ps-' + h)) setTimeout(function () { openSheet(h, null); }, 300);
+    else if (h && $('#' + h + '[data-lazy]')) setTimeout(function () { openLazy($('#' + h)); }, 300);
 })();

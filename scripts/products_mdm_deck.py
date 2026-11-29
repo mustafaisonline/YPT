@@ -161,7 +161,7 @@ def s2():
     ]
     cx, cy = 1065, 650
     lines = f'<circle class="dk-flow" cx="{cx}" cy="{cy}" r="252" stroke="#7fa2e8" style="--d:0s"/>'
-    boxes = ''.join(f'<div class="dk-chan a" style="left:{x}px;top:{y}px;--d:{500 + i * 90}">{ic(icn, 50, c, 1.9)}<b>{n}</b><small>({a}<br>({u})</small></div>' for i, (n, a, u, icn, c, x, y) in enumerate(ch))
+    boxes = ''.join(f'<div class="dk-chan a" style="left:{x}px;top:{y}px;--d:{500 + i * 90}">{ic(icn, 50, c, 1.9)}<b>{n}</b><small>({a})<br>({u})</small></div>' for i, (n, a, u, icn, c, x, y) in enumerate(ch))
     return f'''{ghost_plane()}{wave(150)}{LOGO}
 <div class="dk-pad">{head('THE PROBLEM', 'One Customer. Multiple Identities.', 'An Invisible Opportunity.', 'Customers engage with your airline through multiple channels and business entities, but are often treated as different people.', 1500, 64, 640)}
 <div class="dk-rows">{left}</div></div>

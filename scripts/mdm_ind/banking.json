@@ -1,0 +1,142 @@
+{
+ "slug": "banking",
+ "label": "Banking",
+ "pill": "BANKING &amp; FINANCIAL SERVICES",
+ "pill_icon": "landmark",
+ "hero_icon": "landmark",
+ "org": "bank",
+ "org_cap": "Bank",
+ "ent": "customer",
+ "ents": "customers",
+ "title2": "for Banks",
+ "tag_a": "Know Your Customer.",
+ "chan_icons": [
+  "landmark",
+  "card",
+  "phone",
+  "building",
+  "gem"
+ ],
+ "hub_icons": [
+  "landmark",
+  "card",
+  "phone",
+  "building",
+  "gem",
+  "umbrella"
+ ],
+ "regs_short": [
+  "PDPA",
+  "BNM RMiT",
+  "AML / KYC"
+ ],
+ "tile": "One customer across every account, card and channel.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "40 Million+ Customer Accounts & Records Processed",
+ "scale_basis": "Estimate: large ASEAN banks hold tens of millions of account records; Raiffeisen Bank cited up to 50M customer records across 20 systems. https://ataccama.com/customer-story/raiffeisenbank-a-s",
+ "channels": [
+  {
+   "name": "Retail Banking",
+   "account": "Account A",
+   "usertype": "Savings Customer",
+   "icon_hint": "bank"
+  },
+  {
+   "name": "Credit Cards",
+   "account": "Account B",
+   "usertype": "Cardholder",
+   "icon_hint": "credit-card"
+  },
+  {
+   "name": "Mobile & Online Banking",
+   "account": "Account C",
+   "usertype": "Digital User",
+   "icon_hint": "smartphone"
+  },
+  {
+   "name": "Commercial Banking",
+   "account": "Account D",
+   "usertype": "SME Owner",
+   "icon_hint": "briefcase"
+  },
+  {
+   "name": "Wealth & Bancassurance",
+   "account": "Account E",
+   "usertype": "Investor",
+   "icon_hint": "chart"
+  }
+ ],
+ "hub": [
+  "Retail Banking",
+  "Credit Cards",
+  "Mobile Banking",
+  "Commercial Banking",
+  "Wealth Management",
+  "Bancassurance"
+ ],
+ "pains": [
+  {
+   "title": "Fragmented Identity",
+   "desc": "One customer, many IDs across core and card systems"
+  },
+  {
+   "title": "Limited Visibility",
+   "desc": "No view of total exposure and relationship value"
+  },
+  {
+   "title": "Missed Value",
+   "desc": "Cross-sell and KYC refresh miss the full relationship"
+  }
+ ],
+ "regulations": [
+  "BNM Risk Management in Technology (RMiT)",
+  "Malaysia PDPA 2010 (amended 2024)",
+  "BNM Policy on AML/CFT & KYC",
+  "GDPR",
+  "BCBS 239 risk data aggregation"
+ ],
+ "stats": [
+  {
+   "fact": "City AM reports about 10% of customer records are duplicated at banks",
+   "url": "https://www.cityam.com/?p=1967416"
+  },
+  {
+   "fact": "Federal Bank (India) removed 10% duplicate records via fuzzy matching",
+   "url": "https://sas.com/en_in/customers/federal-bank.html"
+  },
+  {
+   "fact": "Raiffeisen Bank consolidated customer records from 20 systems into an MDM hub (vendor case study)",
+   "url": "https://ataccama.com/customer-story/raiffeisenbank-a-s"
+  }
+ ],
+ "tco_total_usd_m": 28,
+ "tco_reasoning": "Estimate: 40M records is far fewer than 1B, but banking needs heavier matching, KYC integration and compliance, so cost is about 80 percent of the airline figure.",
+ "impl_team": "14-18",
+ "ops_team": "5-6",
+ "impl_months": "16-20",
+ "key_question": "When a customer interacts at any branch or channel, do you know their true identity, relationship and value across your entire bank?",
+ "outcome": "One trusted golden customer record powering KYC, risk exposure, and personalised cross-sell across every channel.",
+ "impacts": [
+  {
+   "title": "Faster KYC",
+   "desc": "One verified identity reused across all products"
+  },
+  {
+   "title": "Risk Exposure",
+   "desc": "True total exposure per customer and group"
+  },
+  {
+   "title": "Cross-Sell",
+   "desc": "Next-best offers from the full relationship"
+  },
+  {
+   "title": "Cost Savings",
+   "desc": "Fewer duplicate mailers, statements and calls"
+  },
+  {
+   "title": "Audit Readiness",
+   "desc": "Traceable lineage for BNM and PDPA reviews"
+  }
+ ]
+}

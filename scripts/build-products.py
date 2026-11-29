@@ -20,7 +20,7 @@ head = head.replace('<a href="agents.html" class="on">', '<a href="agents.html">
 head = head.replace('<a href="products.html">', '<a href="products.html" class="on">')
 head = head.replace('<a class="btn btn--solid" href="index.html">See them on the homepage <span class="arr">→</span></a>', '<a class="btn btn--solid" href="contact.html">Talk to us <span class="arr">→</span></a>')
 head = head.replace('</head>', '    <link rel="stylesheet" href="css/products.css?v=4">\n    <link rel="stylesheet" href="css/mdm-deck.css?v=10">\n</head>', 1)
-foot = foot.replace('<script type="module" src="js/agents3d.js', '<script src="js/products.js?v=1" defer></script>\n<script type="module" src="js/agents3d.js', 1)
+foot = foot.replace('<script type="module" src="js/agents3d.js', '<script src="js/products.js?v=2" defer></script>\n<script type="module" src="js/agents3d.js', 1)
 
 CK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 FLIP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>'
@@ -414,22 +414,23 @@ DECK = [
 ]
 
 
-def deck_sheet(p):
-    n = len(DECK)
-    tabs = [('overview' if i == 0 else f'slide-{i + 1}', lab) for i, (_, lab, _, _) in enumerate(DECK)]
+def deck_sheet(p, ind=None):
+    DK = DECK if ind is None else IND.deck_meta(ind)
+    n = len(DK)
+    tabs = [('overview' if i == 0 else f'slide-{i + 1}', lab) for i, (_, lab, _, _) in enumerate(DK)]
     tb = ''.join(f'<button type="button" role="tab" id="ps-{p["id"]}-t-{k}" aria-controls="ps-{p["id"]}-p-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}" data-tab="{k}"><span class="ps-tn">{i + 1}</span> {lab}</button>' for i, (k, lab) in enumerate(tabs))
     arr = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
     fs = '<button type="button" class="ps-dbtn ps-fsbtn" data-fs aria-pressed="false"><svg class="i-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Full screen</span></button>'
     import products_mdm_deck as MD
-    html = MD.slides()
+    html = MD.slides() if ind is None else IND.slides(ind)
     pn = ''
-    for i, ((f, lab, title, alt), (k, _), body) in enumerate(zip(DECK, tabs, html)):
+    for i, ((f, lab, title, alt), (k, _), body) in enumerate(zip(DK, tabs, html)):
         pn += (f'<div class="ps-panel" role="tabpanel" id="ps-{p["id"]}-p-{k}" aria-labelledby="ps-{p["id"]}-t-{k}" data-tab="{k}"{"" if i == 0 else " hidden"} tabindex="0">'
                f'<div class="ps-deck"><figure class="ps-slide"><div class="dk-fit" role="group" aria-label="Slide {i + 1} of {n}: {title}"><div class="dk dk-s">{body}</div></div></figure>'
                f'<div class="ps-deckbar"><button type="button" class="ps-dbtn" data-dgo="-1" aria-label="Previous slide">{arr("M15 5l-7 7 7 7")}<span>Previous</span></button>'
                f'<span class="ps-dcount" data-n="{n}" aria-live="polite"><b>{i + 1}</b> of {n} · {title}</span>'
                f'<button type="button" class="ps-dbtn" data-dgo="1" aria-label="Next slide"><span>Next</span>{arr("M9 5l7 7-7 7")}</button>{fs}</div><p class="ps-rotate">Tip: turn your phone sideways and tap Full screen for a bigger view.</p></div></div>')
-    pn = MD.DEFS + pn
+    pn = (MD.DEFS if ind is None else IND.DEFS) + pn
     return f'''
 <div class="ps ps-deckmode" id="ps-{p['id']}" role="dialog" aria-modal="true" aria-labelledby="ps-{p['id']}-title" hidden style="--c:{p['c']};--cd:{p['cd']};--soft:{p['soft']}">
   <div class="ps-sheet">
@@ -499,6 +500,26 @@ for p in P:
                 </button>'''
     if not p.get('soon'): sheets += sheet(p)
 
+# ---- Customer MDM for every industry: one deck per industry, loaded on demand from agentic/mdm/<slug>.html
+import mdm_ind.template as IND
+CATLABEL['mdmx'] = 'Customer MDM'
+mdmx_tiles = ''
+os.makedirs('mdm', exist_ok=True)
+for _slug in IND.live():
+    _I = IND.load(_slug)
+    _p = dict(id='mdm-' + _slug, cat='mdmx', logo='assets/images/ypt-logo-320.png', ag='', who='Siti', role='Discovery', c='#2b3a9e', cd='#1f2b78', soft='#e8eafc',
+              name=f'Master Data Management (MDM) &amp; Golden Record for {_I["label"]}', short=f'Customer MDM for {_I["label"]}', tag=_I['tile'])
+    open(f'mdm/{_slug}.html', 'w', encoding='utf8').write(IND.prefix_ids(deck_sheet(_p, _I), _slug))
+    mdmx_tiles += f'''
+                <button type="button" class="pt" id="{_p['id']}" data-open="{_p['id']}" data-lazy="mdm/{_slug}.html" aria-haspopup="dialog" data-name="{_p['name']}" data-who="Siti" style="--c:{_p['c']};--cd:{_p['cd']};--soft:{_p['soft']}">
+                    <span class="pt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{IND.MD.IC[_I['hero_icon']]}"/></svg></span>
+                    <b>{_p['short']}</b>
+                    <span class="pt-tag">{_p['tag']}</span>
+                    <span class="pt-go">Open <i aria-hidden="true">→</i></span>
+                </button>'''
+mdmx_section = (f'<div class="pt-cat pt-cat-mdmx"><div class="pt-cathead"><h2>Customer MDM, for every industry</h2><p>The same golden-record platform, with the problem, the numbers and the cost benchmark rewritten for each sector. Open one to see its seven slides.</p></div>'
+                f'<div class="pt-grid">{mdmx_tiles}</div></div>') if mdmx_tiles else ''
+
 main = f'''<main>
     <section class="page-head prod-head">
         <div class="wrap prod-head-in">
@@ -517,7 +538,7 @@ main = f'''<main>
 
     <section class="sec" id="products" style="padding-top:36px">
         <div class="wrap">
-            <div class="pt-cats">{''.join(f'<div class="pt-cat pt-cat-{c}"><div class="pt-cathead"><h2>{t}</h2><p>{d}</p></div><div class="pt-grid">{tilehtml[c]}</div></div>' for c, t, d in CATS)}</div>
+            <div class="pt-cats">{''.join(f'<div class="pt-cat pt-cat-{c}"><div class="pt-cathead"><h2>{t}</h2><p>{d}</p></div><div class="pt-grid">{tilehtml[c]}</div></div>' for c, t, d in CATS)}{mdmx_section}</div>
         </div>
     </section>
 
