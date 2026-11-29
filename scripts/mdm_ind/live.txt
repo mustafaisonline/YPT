@@ -2,3 +2,4 @@ banking
 insurance
 telecom
 retail
+healthcare

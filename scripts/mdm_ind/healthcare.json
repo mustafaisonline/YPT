@@ -1,0 +1,138 @@
+{
+ "slug": "healthcare",
+ "label": "Healthcare",
+ "pill": "HEALTHCARE &amp; HOSPITALS",
+ "pill_icon": "heart",
+ "hero_icon": "heart",
+ "org": "hospital group",
+ "org_cap": "Hospital Group",
+ "ent": "patient",
+ "ents": "patients",
+ "title2": "for Healthcare",
+ "tag_a": "Know Your Patient.",
+ "chan_icons": [
+  "building",
+  "stetho",
+  "scan",
+  "flask",
+  "phone"
+ ],
+ "hub_icons": [
+  "building",
+  "stetho",
+  "scan",
+  "flask",
+  "doc",
+  "phone"
+ ],
+ "regs_short": [
+  "PDPA",
+  "PHFS Act 1998",
+  "HIPAA"
+ ],
+ "tile": "One patient record across wards, clinics and portal.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "10 Million+ Patient Records & Encounters Processed",
+ "scale_basis": "Estimate: a large hospital group or health system keeps 5-15M patient master records across facilities; Black Book put duplicate rates near 18% before EMPI. https://beckershospitalreview.com/ehrs/black-book-duplicate-patient-records-cost-hospitals-almost-2k-per-inpatient-stay.html",
+ "channels": [
+  {
+   "name": "Hospital Admissions",
+   "account": "MRN A",
+   "usertype": "Inpatient",
+   "icon_hint": "hospital"
+  },
+  {
+   "name": "Outpatient Clinics",
+   "account": "MRN B",
+   "usertype": "Clinic Patient",
+   "icon_hint": "stethoscope"
+  },
+  {
+   "name": "Laboratory & Imaging",
+   "account": "Order C",
+   "usertype": "Diagnostic Patient",
+   "icon_hint": "microscope"
+  },
+  {
+   "name": "Pharmacy",
+   "account": "Profile D",
+   "usertype": "Medication Patient",
+   "icon_hint": "pill"
+  },
+  {
+   "name": "Telehealth & Portal",
+   "account": "Account E",
+   "usertype": "Digital Patient",
+   "icon_hint": "smartphone"
+  }
+ ],
+ "hub": [
+  "Inpatient (HIS)",
+  "Outpatient Clinics",
+  "Lab & Radiology",
+  "Pharmacy",
+  "Billing & Insurance",
+  "Patient Portal"
+ ],
+ "pains": [
+  {
+   "title": "Duplicate Patients",
+   "desc": "Same patient has several MRNs across sites"
+  },
+  {
+   "title": "Care Gaps",
+   "desc": "Clinicians miss the full history and allergies"
+  },
+  {
+   "title": "Billing Friction",
+   "desc": "Mismatched IDs cause denied claims and rework"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024)",
+  "Malaysia Private Healthcare Facilities and Services Act 1998",
+  "HIPAA",
+  "GDPR",
+  "HL7 FHIR / ISO 27799"
+ ],
+ "stats": [
+  {
+   "fact": "Black Book survey: 18% of records were duplicates before patient identification tools; about $1,950 repeat-care cost per inpatient stay (self-reported survey)",
+   "url": "https://beckershospitalreview.com/ehrs/black-book-duplicate-patient-records-cost-hospitals-almost-2k-per-inpatient-stay.html"
+  },
+  {
+   "fact": "RAND: average US duplicate rate 8%, 15-16% in large systems; roughly $96 per duplicate (2009, single hospital)",
+   "url": "https://www.hfma.org/operations-management/cost-reduction/60322/"
+  }
+ ],
+ "tco_total_usd_m": 12,
+ "tco_reasoning": "Estimate: smaller volume (about 10M) but clinical-grade matching and HIS/EMR integration; about a third of the airline cost.",
+ "impl_team": "10-14",
+ "ops_team": "3-5",
+ "impl_months": "12-16",
+ "key_question": "When a patient arrives at any hospital, clinic or portal, do you know you are looking at their one complete and correct record?",
+ "outcome": "One golden patient record that makes care safer, billing cleaner and records portable across the group.",
+ "impacts": [
+  {
+   "title": "Patient Safety",
+   "desc": "Complete history, allergies and medications at hand"
+  },
+  {
+   "title": "Fewer Repeat Tests",
+   "desc": "Avoid repeated diagnostics from split records"
+  },
+  {
+   "title": "Cleaner Billing",
+   "desc": "Fewer denied claims from mismatched identity"
+  },
+  {
+   "title": "Faster Registration",
+   "desc": "Instant match at any site or portal"
+  },
+  {
+   "title": "Privacy Compliance",
+   "desc": "Consent and access tracked on one record"
+  }
+ ]
+}
