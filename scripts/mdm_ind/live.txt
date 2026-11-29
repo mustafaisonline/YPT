@@ -17,3 +17,4 @@ travel
 fintech
 oilgas
 transit
+fmcg

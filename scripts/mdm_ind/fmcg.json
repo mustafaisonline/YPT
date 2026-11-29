@@ -1,0 +1,138 @@
+{
+ "slug": "fmcg",
+ "label": "FMCG",
+ "pill": "FMCG &amp; CONSUMER GOODS",
+ "pill_icon": "basket",
+ "hero_icon": "basket",
+ "org": "consumer-goods group",
+ "org_cap": "Consumer-Goods Group",
+ "ent": "consumer",
+ "ents": "consumers",
+ "title2": "for FMCG",
+ "tag_a": "Know Your Consumer.",
+ "chan_icons": [
+  "globe",
+  "gift",
+  "store",
+  "ticket",
+  "truck"
+ ],
+ "hub_icons": [
+  "gift",
+  "globe",
+  "store",
+  "star",
+  "building",
+  "truck"
+ ],
+ "regs_short": [
+  "PDPA",
+  "Indonesia PDP",
+  "GDPR"
+ ],
+ "tile": "One consumer across brands, loyalty and retailers.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "80 Million+ Consumer & Retailer Records Processed",
+ "scale_basis": "Estimate: a large FMCG group with D2C app, e-commerce, loyalty and brand campaigns holds ~50-100M consumer plus retailer/outlet records across brands and markets (no single source) - https://www.stibosystems.com/hubfs/resource-library/en/white-paper/whitepaper-cost-fragmented-customer-data-en.pdf",
+ "channels": [
+  {
+   "name": "Brand D2C Website",
+   "account": "Account A",
+   "usertype": "Online Shopper",
+   "icon_hint": "globe"
+  },
+  {
+   "name": "Loyalty App",
+   "account": "Account B",
+   "usertype": "Member",
+   "icon_hint": "award"
+  },
+  {
+   "name": "Marketplace Store",
+   "account": "Account C",
+   "usertype": "Marketplace Buyer",
+   "icon_hint": "shopping-cart"
+  },
+  {
+   "name": "Campaigns & Promotions",
+   "account": "Account D",
+   "usertype": "Promo Entrant",
+   "icon_hint": "megaphone"
+  },
+  {
+   "name": "Retailer / Distributor",
+   "account": "Account E",
+   "usertype": "Trade Customer",
+   "icon_hint": "store"
+  }
+ ],
+ "hub": [
+  "Brand A Loyalty",
+  "Brand B D2C Shop",
+  "E-Commerce Stores",
+  "Campaign Platform",
+  "Retailer Accounts",
+  "Distributor Network"
+ ],
+ "pains": [
+  {
+   "title": "Duplicate Consumers",
+   "desc": "Same buyer across brands, promos and shops"
+  },
+  {
+   "title": "Limited Visibility",
+   "desc": "No link from retail sales to named consumers"
+  },
+  {
+   "title": "Wasted Spend",
+   "desc": "Campaigns hit the wrong or repeat audiences"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024)",
+  "Singapore PDPA",
+  "Indonesia PDP Law 2022",
+  "GDPR",
+  "ISO/IEC 27001"
+ ],
+ "stats": [
+  {
+   "fact": "Cross-industry survey cited by Stibo: 32% said a campaign targeted the wrong audience due to unreliable customer data",
+   "url": "https://www.stibosystems.com/blog/hidden-costs-of-bad-customer-data-in-retail"
+  },
+  {
+   "fact": "Oracle estimates 20-40% of customer records are duplicates (vendor claim)",
+   "url": "https://blogs.oracle.com/cx/post/clean-up-dirty-data-with-oracle-customer-data-management-for-b2c-service"
+  }
+ ],
+ "tco_total_usd_m": 12,
+ "tco_reasoning": "My estimate: about 80M records, plus retailer hierarchy matching and multi-brand consent, so about 35% of 33.75.",
+ "impl_team": "10-14",
+ "ops_team": "3-5",
+ "impl_months": "12-16",
+ "key_question": "When a consumer buys, scans or enters a promotion for any of your brands, do you know who they are and what they are worth across your portfolio?",
+ "outcome": "A golden consumer and retailer record that unites brands, D2C and trade to cut media waste and lift repeat purchase.",
+ "impacts": [
+  {
+   "title": "Media Efficiency",
+   "desc": "Suppress duplicates and reach the right audience"
+  },
+  {
+   "title": "Cross-Brand Sell",
+   "desc": "Offer sister brands using a full purchase history"
+  },
+  {
+   "title": "Retailer Insight",
+   "desc": "One view of each retailer across distributors"
+  },
+  {
+   "title": "Consent Control",
+   "desc": "One preference record across brands and markets"
+  },
+  {
+   "title": "D2C Growth",
+   "desc": "Know repeat rates and lifetime value per consumer"
+  }
+ ]
+}
