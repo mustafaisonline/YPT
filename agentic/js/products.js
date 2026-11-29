@@ -30,7 +30,7 @@
         open = s; trigger = from || document.activeElement;
         document.body.classList.add('ps-lock'); backdrop.hidden = false; s.hidden = false; setInert(true);
         showTab(s, 'overview');
-        var card = $('#' + id), sh = $('.ps-sheet', s);
+        var card = (from && from.hasAttribute && from.hasAttribute('data-open')) ? from : $('#' + id), sh = $('.ps-sheet', s);
         if (!REDUCED && card) {
             // the sheet grows out of the card, turning as it comes
             var r = card.getBoundingClientRect(), sr = sh.getBoundingClientRect();
@@ -41,13 +41,15 @@
             setTimeout(function () { s.classList.remove('anim'); }, 900);   // fallback: never leave it half open
         }
         var x = $('[data-close]', s); if (x) x.focus({ preventScroll: true });
-        if (s.classList.contains('ps-deckmode')) { if (T) T.textContent = 'These are the slides, one per tab. Use Full screen to present them, and the arrow keys to move.'; }
+        if (s.classList.contains('ps-hub')) { if (T) T.textContent = 'Pick your industry. Each deck has the problem, the numbers and the cost benchmark for that sector.'; }
+        else if (s.classList.contains('ps-deckmode')) { if (T) T.textContent = 'These are the slides, one per tab. Use Full screen to present them, and the arrow keys to move.'; }
         else if (T) T.textContent = 'This is everything ' + plain($('#' + id).getAttribute('data-name')) + ' does. Use the tabs: overview, features, modules, concept map and dashboards.';
     }
 
     // industry decks are separate files, fetched the first time their tile is opened
     var loading = {};
     function openLazy(b) {
+        if (open && open.classList.contains('ps-hub') && b.closest('.ps-hub')) { closeSheet(); setTimeout(function () { openLazy(b); }, 320); return; }
         var id = b.getAttribute('data-open'), url = b.getAttribute('data-lazy');
         if ($('#ps-' + id) || !url) { openSheet(id, b); return; }
         if (loading[id]) return; loading[id] = 1; b.classList.add('pt-loading');

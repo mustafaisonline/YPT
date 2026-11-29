@@ -19,8 +19,8 @@ head = head.replace('<title>The YPT Agents | Character Design</title>', '<title>
 head = head.replace('<a href="agents.html" class="on">', '<a href="agents.html">')
 head = head.replace('<a href="products.html">', '<a href="products.html" class="on">')
 head = head.replace('<a class="btn btn--solid" href="index.html">See them on the homepage <span class="arr">→</span></a>', '<a class="btn btn--solid" href="contact.html">Talk to us <span class="arr">→</span></a>')
-head = head.replace('</head>', '    <link rel="stylesheet" href="css/products.css?v=5">\n    <link rel="stylesheet" href="css/mdm-deck.css?v=10">\n</head>', 1)
-foot = foot.replace('<script type="module" src="js/agents3d.js', '<script src="js/products.js?v=2" defer></script>\n<script type="module" src="js/agents3d.js', 1)
+head = head.replace('</head>', '    <link rel="stylesheet" href="css/products.css?v=6">\n    <link rel="stylesheet" href="css/mdm-deck.css?v=10">\n</head>', 1)
+foot = foot.replace('<script type="module" src="js/agents3d.js', '<script src="js/products.js?v=3" defer></script>\n<script type="module" src="js/agents3d.js', 1)
 
 CK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 FLIP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>'
@@ -491,11 +491,12 @@ sheets = ''
 tilehtml = {c: '' for c, _, _ in CATS}
 for p in P:
     badge = f'<span class="pt-ag"><span data-ag="{p["ag"]}" data-v="head"></span></span>' if p['ag'] else ''
+    _tid, _short, _tag = (('mdmhub', 'Customer MDM', 'One golden record, with a deck for every industry.') if p['id'] == 'mdm' else (p['id'], p['short'], p['tag']))
     tilehtml[p['cat']] += f'''
-                <button type="button" class="pt{' pt-soon' if p.get('soon') else ''}" id="{p['id']}"{' disabled' if p.get('soon') else ' data-open="' + p['id'] + '" aria-haspopup="dialog"'} data-name="{p['name']}" data-who="{p['who']}" style="--c:{p['c']};--cd:{p['cd']};--soft:{p['soft']}">
+                <button type="button" class="pt{' pt-soon' if p.get('soon') else ''}" id="{_tid}"{' disabled' if p.get('soon') else ' data-open="' + _tid + '" aria-haspopup="dialog"'} data-name="{p['name'] if p['id'] != 'mdm' else 'Customer MDM, one deck for every industry'}" data-who="{p['who']}" style="--c:{p['c']};--cd:{p['cd']};--soft:{p['soft']}">
                     {('<span class="pt-ic pt-logo"><img src="' + p['logo'] + '" alt="" width="74" height="74"></span>') if p.get('logo') else '<span class="pt-ic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[p['id']] + '</svg>' + badge + '</span>'}
-                    <b>{p['short']}</b>
-                    <span class="pt-tag">{p['tag']}</span>
+                    <b>{_short}</b>
+                    <span class="pt-tag">{_tag}</span>
                     {'<span class="pt-go pt-go-soon">Coming soon</span>' if p.get('soon') else '<span class="pt-go">Open <i aria-hidden="true">→</i></span>'}
                 </button>'''
     if not p.get('soon'): sheets += sheet(p)
@@ -517,8 +518,27 @@ for _slug in IND.live():
                     <span class="pt-tag">{_p['tag']}</span>
                     <span class="pt-go">Open <i aria-hidden="true">→</i></span>
                 </button>'''
-mdmx_section = (f'<div class="pt-cat pt-cat-mdmx"><div class="pt-cathead"><h2>Customer MDM, for every industry</h2><p>The same golden-record platform, with the problem, the numbers and the cost benchmark rewritten for each sector. Open one to see its seven slides.</p></div>'
-                f'<div class="pt-grid">{mdmx_tiles}</div></div>') if mdmx_tiles else ''
+_air = f'''
+                <button type="button" class="pt" id="mdm-airlines" data-open="mdm" aria-haspopup="dialog" data-name="Customer MDM for Airlines" data-who="Siti" style="--c:#2b3a9e;--cd:#1f2b78;--soft:#e8eafc">
+                    <span class="pt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{IND.MD.IC['plane']}"/></svg></span>
+                    <b>Customer MDM for Airlines</b>
+                    <span class="pt-tag">One traveller across flights, hotels, loyalty and app.</span>
+                    <span class="pt-go">Open <i aria-hidden="true">→</i></span>
+                </button>'''
+_hub = dict(id='mdmhub', cat='agentic', logo='assets/images/ypt-logo-320.png', ag='', who='Siti', role='Discovery')
+mdmx_section = ''
+mdm_hub = f'''
+<div class="ps ps-hub" id="ps-mdmhub" role="dialog" aria-modal="true" aria-labelledby="ps-mdmhub-title" hidden style="--c:#2b3a9e;--cd:#1f2b78;--soft:#e8eafc">
+  <div class="ps-sheet">
+    <header class="ps-head">
+      <span class="ps-agent">{agent_or_icon(_hub)}</span>
+      <div class="ps-ht"><p class="mono">Agentic AI · Built with Siti, Discovery</p><h2 id="ps-mdmhub-title">Master Data Management (MDM) &amp; Golden Record</h2><p class="ps-tag">The same golden-record platform, with the problem, the numbers and the cost benchmark rewritten for each sector. Pick your industry to open its seven slides.</p></div>
+      <a class="btn ps-demo" href="contact.html">Ask for a demo <span class="arr">→</span></a>
+      <button type="button" class="ps-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div class="ps-body"><div class="pt-grid pt-grid-hub">{_air}{mdmx_tiles}</div></div>
+  </div>
+</div>'''
 
 main = f'''<main>
     <section class="page-head prod-head">
@@ -560,6 +580,6 @@ main = f'''<main>
         </div>
     </section>
 </main>
-<div class="ps-backdrop" id="ps-backdrop" hidden></div>{sheets}'''
+<div class="ps-backdrop" id="ps-backdrop" hidden></div>{sheets}{mdm_hub}'''
 open('products.html', 'w', encoding='utf8').write(head + main + foot)
 print('ok', len(head + main + foot) // 1024, 'KB')
