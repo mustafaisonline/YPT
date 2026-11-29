@@ -1,0 +1,138 @@
+{
+ "slug": "government",
+ "label": "Government",
+ "pill": "GOVERNMENT &amp; PUBLIC SECTOR",
+ "pill_icon": "flag",
+ "hero_icon": "flag",
+ "org": "agency",
+ "org_cap": "Agency",
+ "ent": "citizen",
+ "ents": "citizens",
+ "title2": "for Government",
+ "tag_a": "Know Your Citizen.",
+ "chan_icons": [
+  "coin",
+  "heart",
+  "hands",
+  "car",
+  "phone"
+ ],
+ "hub_icons": [
+  "user",
+  "coin",
+  "heart",
+  "hands",
+  "car",
+  "phone"
+ ],
+ "regs_short": [
+  "PDPA",
+  "Cyber Security Act 2024",
+  "GDPR"
+ ],
+ "tile": "One citizen across tax, health, welfare and licensing.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "35 Million+ Citizen & Resident Records Unified",
+ "scale_basis": "Malaysia has roughly 34-35M residents; a national-scale citizen master across agencies is sized to population plus non-citizen residents (records, not transactions). MyDigital ID sets the 95% online services by 2030 target: https://sumsub.com/media/news/malaysia-targets-95-government-service-integration-with-mydigital-id-by-2030/",
+ "channels": [
+  {
+   "name": "Tax & Revenue",
+   "account": "Taxpayer Account A",
+   "usertype": "Individual Taxpayer",
+   "icon_hint": "receipt"
+  },
+  {
+   "name": "Health Services",
+   "account": "Patient Account B",
+   "usertype": "Public Patient",
+   "icon_hint": "hospital"
+  },
+  {
+   "name": "Social Welfare & Aid",
+   "account": "Beneficiary Account C",
+   "usertype": "Aid Recipient",
+   "icon_hint": "hand-heart"
+  },
+  {
+   "name": "Licensing & Transport",
+   "account": "Licence Account D",
+   "usertype": "Driver / Permit Holder",
+   "icon_hint": "id-card"
+  },
+  {
+   "name": "Digital Portal / ID",
+   "account": "Portal Account E",
+   "usertype": "Online Service User",
+   "icon_hint": "globe"
+  }
+ ],
+ "hub": [
+  "National Registration",
+  "Tax Authority",
+  "Public Health",
+  "Social Welfare",
+  "Transport & Licensing",
+  "Citizen Portal"
+ ],
+ "pains": [
+  {
+   "title": "Siloed Agencies",
+   "desc": "Each agency holds its own citizen record"
+  },
+  {
+   "title": "Repeated Paperwork",
+   "desc": "Citizens re-submit the same details everywhere"
+  },
+  {
+   "title": "Leakage & Fraud",
+   "desc": "Duplicate claims and ghost beneficiaries slip through"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024; public sector largely exempt, policy-based controls)",
+  "Malaysia Cyber Security Act 2024",
+  "GDPR",
+  "Singapore PDPA / Public Sector (Governance) Act",
+  "ISO/IEC 27701"
+ ],
+ "stats": [
+  {
+   "fact": "Malaysia targets 95% of federal services online via MyDigital ID by 2030, raising the need for one trusted citizen identity across agencies.",
+   "url": "https://sumsub.com/media/news/malaysia-targets-95-government-service-integration-with-mydigital-id-by-2030/"
+  },
+  {
+   "fact": "MyDigital ID allows one registration per person, but it is an authentication layer; it does not merge duplicate citizen records held inside each agency.",
+   "url": "https://en.wikipedia.org/wiki/MyDigital_ID"
+  }
+ ],
+ "tco_total_usd_m": 18,
+ "tco_reasoning": "Estimate: 35M records is about 3.5% of 1B, but many agency integrations, sovereign-cloud hosting and strict security and governance push cost to roughly half the airline figure.",
+ "impl_team": "14-20",
+ "ops_team": "5-7",
+ "impl_months": "18-24",
+ "key_question": "When a citizen contacts any ministry or agency, do you know their true identity, entitlements and history across the whole of government?",
+ "outcome": "One governed citizen golden record enabling joined-up, proactive and fraud-resistant public services.",
+ "impacts": [
+  {
+   "title": "One-Stop Service",
+   "desc": "Citizens share details once, not with every agency"
+  },
+  {
+   "title": "Less Leakage",
+   "desc": "Detect duplicate claims and ineligible payments"
+  },
+  {
+   "title": "Policy Insight",
+   "desc": "Planning built on accurate cross-agency population data"
+  },
+  {
+   "title": "Faster Approvals",
+   "desc": "Pre-verified identity shortens permits and aid cycles"
+  },
+  {
+   "title": "Privacy by Design",
+   "desc": "Central consent and access controls with audit trails"
+  }
+ ]
+}
