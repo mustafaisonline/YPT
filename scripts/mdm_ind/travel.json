@@ -1,0 +1,138 @@
+{
+ "slug": "travel",
+ "label": "Travel &amp; Tourism",
+ "pill": "TRAVEL &amp; TOURISM",
+ "pill_icon": "compass",
+ "hero_icon": "compass",
+ "org": "travel group",
+ "org_cap": "Travel Group",
+ "ent": "traveller",
+ "ents": "travellers",
+ "title2": "for Travel",
+ "tag_a": "Know Your Traveller.",
+ "chan_icons": [
+  "globe",
+  "phone",
+  "store",
+  "building",
+  "gift"
+ ],
+ "hub_icons": [
+  "plane",
+  "bed",
+  "compass",
+  "car",
+  "building",
+  "gift"
+ ],
+ "regs_short": [
+  "PDPA",
+  "Indonesia PDP",
+  "GDPR"
+ ],
+ "tile": "One traveller across flights, hotels and tours.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "150 Million+ Traveller Profiles & Booking Records Processed",
+ "scale_basis": "Estimate: a large OTA/tourism group holds 100-200M profiles across brands, with OTA bookings arriving under masked emails (no single source; unit is profiles/bookings, not transactions) - https://www.revinate.com/blog/identity-resolution/",
+ "channels": [
+  {
+   "name": "Online Travel Agency",
+   "account": "Account A",
+   "usertype": "Web Booker",
+   "icon_hint": "globe"
+  },
+  {
+   "name": "Mobile App",
+   "account": "Account B",
+   "usertype": "App Traveller",
+   "icon_hint": "smartphone"
+  },
+  {
+   "name": "Retail Travel Agency",
+   "account": "Account C",
+   "usertype": "Walk-in Customer",
+   "icon_hint": "store"
+  },
+  {
+   "name": "Corporate Travel",
+   "account": "Account D",
+   "usertype": "Business Traveller",
+   "icon_hint": "briefcase"
+  },
+  {
+   "name": "Loyalty Programme",
+   "account": "Account E",
+   "usertype": "Member",
+   "icon_hint": "award"
+  }
+ ],
+ "hub": [
+  "Flights",
+  "Hotels",
+  "Tours & Packages",
+  "Car & Transfers",
+  "Corporate Travel",
+  "Loyalty & Rewards"
+ ],
+ "pains": [
+  {
+   "title": "Fragmented Identity",
+   "desc": "One traveller, many masked-email OTA profiles"
+  },
+  {
+   "title": "Limited Visibility",
+   "desc": "No view of trips across brands and partners"
+  },
+  {
+   "title": "Missed Value",
+   "desc": "Lost direct-booking and cross-sell revenue"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024)",
+  "Singapore PDPA",
+  "Indonesia PDP Law 2022",
+  "GDPR (EU travellers)",
+  "PCI DSS"
+ ],
+ "stats": [
+  {
+   "fact": "Revinate reports over 75% of 1M+ merged duplicate hotel guest profiles involved masked OTA emails (vendor-reported)",
+   "url": "https://www.revinate.com/blog/identity-resolution/"
+  },
+  {
+   "fact": "Gartner: poor data quality costs organisations at least US$12.9M a year on average",
+   "url": "https://www.gartner.com/en/data-analytics/topics/data-quality"
+  }
+ ],
+ "tco_total_usd_m": 14,
+ "tco_reasoning": "My estimate: about 15% of the 1B-record airline scale but sub-linear, with similar licence and integration fixed costs, so about 40% of 33.75.",
+ "impl_team": "10-14",
+ "ops_team": "3-4",
+ "impl_months": "12-16",
+ "key_question": "When a traveller books through any agency, app or partner, do you know who they really are and what they are worth across your whole group?",
+ "outcome": "One golden traveller record that links OTA, direct and corporate bookings to grow direct revenue and loyalty.",
+ "impacts": [
+  {
+   "title": "Direct Bookings",
+   "desc": "Shift OTA guests to direct channels, cutting commissions"
+  },
+  {
+   "title": "Cross-Sell",
+   "desc": "Bundle flights, hotels and tours on one profile"
+  },
+  {
+   "title": "Personalised Offers",
+   "desc": "Trip-level offers from a complete travel history"
+  },
+  {
+   "title": "Loyalty Accuracy",
+   "desc": "Points and tiers follow one verified identity"
+  },
+  {
+   "title": "Consent Control",
+   "desc": "One consent record across brands and markets"
+  }
+ ]
+}

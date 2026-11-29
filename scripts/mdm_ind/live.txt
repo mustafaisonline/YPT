@@ -13,3 +13,4 @@ manufacturing
 automotive
 realestate
 media
+travel
