@@ -1,0 +1,134 @@
+{
+ "slug": "media",
+ "label": "Media",
+ "pill": "MEDIA &amp; ENTERTAINMENT",
+ "pill_icon": "play",
+ "hero_icon": "play",
+ "org": "media group",
+ "org_cap": "Media Group",
+ "ent": "subscriber",
+ "ents": "subscribers",
+ "title2": "for Media",
+ "tag_a": "Know Your Viewer.",
+ "chan_icons": [
+  "tv",
+  "play",
+  "phone",
+  "globe",
+  "ticket"
+ ],
+ "hub_icons": [
+  "tv",
+  "play",
+  "mic",
+  "book",
+  "ticket",
+  "bag"
+ ],
+ "regs_short": [
+  "PDPA",
+  "CMA 1998",
+  "ePrivacy"
+ ],
+ "tile": "One viewer across TV, streaming and events.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "50 Million+ Subscriber & Viewer Records Processed",
+ "scale_basis": "Estimate: a regional media group with pay-TV, streaming, radio and ecommerce holds tens of millions of viewer, device and household records; Astro alone reported ~3.7M pay-TV households (2017) before adding streaming and digital users. https://www.pressreader.com/malaysia/the-star-malaysia-starbiz/20180324/281565176302578",
+ "channels": [
+  {
+   "name": "Pay-TV / Satellite",
+   "account": "Account A",
+   "usertype": "Household Subscriber",
+   "icon_hint": "tv"
+  },
+  {
+   "name": "Streaming App",
+   "account": "Account B",
+   "usertype": "Streaming Viewer",
+   "icon_hint": "play"
+  },
+  {
+   "name": "Telco / Partner Bundle",
+   "account": "Account C",
+   "usertype": "Bundle Subscriber",
+   "icon_hint": "signal"
+  },
+  {
+   "name": "Digital & Ad Platform",
+   "account": "Account D",
+   "usertype": "Anonymous Visitor",
+   "icon_hint": "web"
+  },
+  {
+   "name": "Events & Merchandise",
+   "account": "Account E",
+   "usertype": "Ticket Buyer",
+   "icon_hint": "ticket"
+  }
+ ],
+ "hub": [
+  "Pay-TV",
+  "Streaming",
+  "Radio & Audio",
+  "Digital Publishing",
+  "Live Events",
+  "Commerce & Merch"
+ ],
+ "pains": [
+  {
+   "title": "Split Identities",
+   "desc": "Household, profile and device never reconciled"
+  },
+  {
+   "title": "Blind Churn",
+   "desc": "Cancellations missed across brands and apps"
+  },
+  {
+   "title": "Shallow Audience",
+   "desc": "Weak first-party data for ads and personalisation"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024)",
+  "Malaysia Communications and Multimedia Act 1998",
+  "GDPR / ePrivacy",
+  "Singapore PDPA",
+  "Children's data rules (e.g. COPPA, Online Safety)"
+ ],
+ "stats": [
+  {
+   "fact": "No reliable sourced duplicate-rate figure found for media; the 20-40% duplicate estimate cited by vendors for customer data in general is indicative only.",
+   "url": "https://blogs.oracle.com/cx/post/clean-up-dirty-data-with-oracle-customer-data-management-for-b2c-service"
+  }
+ ],
+ "tco_total_usd_m": 18,
+ "tco_reasoning": "My estimate: ~50M identity-heavy records with household and device graph matching and consent management; sub-linear vs 33.75 gives about 16-20.",
+ "impl_team": "10-14",
+ "ops_team": "4-5",
+ "impl_months": "12-16",
+ "key_question": "When a viewer watches on TV, app or partner bundle, do you know it is the same household and what they are worth across all your content brands?",
+ "outcome": "One golden subscriber and household record unifies identity and consent across platforms, improving retention, personalisation and ad value.",
+ "impacts": [
+  {
+   "title": "Lower Churn",
+   "desc": "Spot at-risk households across all platforms"
+  },
+  {
+   "title": "Bundle Upsell",
+   "desc": "Offer the right package based on whole-household viewing"
+  },
+  {
+   "title": "Ad Value",
+   "desc": "Consent-based first-party audiences command higher yield"
+  },
+  {
+   "title": "Consent Control",
+   "desc": "One preference record across brands and devices"
+  },
+  {
+   "title": "Content ROI",
+   "desc": "True reach and unique viewers per title"
+  }
+ ]
+}

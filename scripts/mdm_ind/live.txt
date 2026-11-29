@@ -12,3 +12,4 @@ logistics
 manufacturing
 automotive
 realestate
+media
