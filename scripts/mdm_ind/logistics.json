@@ -1,0 +1,138 @@
+{
+ "slug": "logistics",
+ "label": "Logistics",
+ "pill": "LOGISTICS &amp; SUPPLY CHAIN",
+ "pill_icon": "truck",
+ "hero_icon": "truck",
+ "org": "logistics business",
+ "org_cap": "Logistics Business",
+ "ent": "shipper",
+ "ents": "shippers",
+ "title2": "for Logistics",
+ "tag_a": "Know Your Shipper.",
+ "chan_icons": [
+  "box",
+  "globe",
+  "building",
+  "cart",
+  "phone"
+ ],
+ "hub_icons": [
+  "box",
+  "globe",
+  "building",
+  "truck",
+  "server",
+  "doc"
+ ],
+ "regs_short": [
+  "PDPA",
+  "Indonesia PDP",
+  "GDPR"
+ ],
+ "tile": "One shipper across parcel, freight and warehousing.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "1 Billion+ Shipments & Customer Records Processed",
+ "scale_basis": "Large regional couriers move billions of parcels a year (J&T Express: ~24.65B parcels in 2024), so shipment-level transactions, not accounts, are the right unit; a SEA tier-1 courier at 1B+ is a conservative estimate. https://technode.global/2025/01/09/indonesias-jt-express-reports-32-5-percent-parcel-volume-growth-in-fourth-quarter-of-2024",
+ "channels": [
+  {
+   "name": "Express Courier",
+   "account": "Account A",
+   "usertype": "E-commerce Shipper",
+   "icon_hint": "parcel"
+  },
+  {
+   "name": "Freight Forwarding",
+   "account": "Account B",
+   "usertype": "Importer / Exporter",
+   "icon_hint": "ship"
+  },
+  {
+   "name": "Contract Logistics",
+   "account": "Account C",
+   "usertype": "Warehouse Client",
+   "icon_hint": "warehouse"
+  },
+  {
+   "name": "Cross-Border eCommerce",
+   "account": "Account D",
+   "usertype": "Marketplace Seller",
+   "icon_hint": "globe"
+  },
+  {
+   "name": "Consumer Walk-in / App",
+   "account": "Account E",
+   "usertype": "Walk-in Sender",
+   "icon_hint": "phone"
+  }
+ ],
+ "hub": [
+  "Express & Parcel",
+  "Air & Sea Freight",
+  "Contract Logistics",
+  "Last-Mile Delivery",
+  "Warehousing",
+  "Customs Brokerage"
+ ],
+ "pains": [
+  {
+   "title": "Duplicate Shippers",
+   "desc": "Same shipper holds separate accounts per division"
+  },
+  {
+   "title": "Hidden Exposure",
+   "desc": "No group view of credit, volume and claims"
+  },
+  {
+   "title": "Missed Cross-Sell",
+   "desc": "Express users never offered freight or warehousing"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024)",
+  "Singapore PDPA",
+  "Indonesia PDP Law 2022",
+  "GDPR (EU shipments)",
+  "WCO SAFE Framework / customs trade data rules"
+ ],
+ "stats": [
+  {
+   "fact": "Vendor-cited estimate: 20-40% of customer records are duplicates, costing $20-100 per duplicate per year (no primary source; indicative only).",
+   "url": "https://blogs.oracle.com/cx/post/clean-up-dirty-data-with-oracle-customer-data-management-for-b2c-service"
+  },
+  {
+   "fact": "Profisee case: duplicate customer records across CRM, ERP and logistics systems caused repeat shipments to the same site; MDM hub cut shipping cost (vendor case study).",
+   "url": "https://www.casestudies.com/company/profisee/case-study/international-beverages-company-customer-case-study"
+  }
+ ],
+ "tco_total_usd_m": 28,
+ "tco_reasoning": "My estimate: ~1B shipment-linked records is similar to the airline baseline but with fewer unique shippers, so slightly below 33.75.",
+ "impl_team": "12-16",
+ "ops_team": "4-5",
+ "impl_months": "14-18",
+ "key_question": "When a shipper books on any parcel, freight or warehouse channel, do you know their true identity, credit exposure and total value across your whole group?",
+ "outcome": "One golden shipper record connects every service line, enabling group credit control, accurate billing and targeted cross-sell.",
+ "impacts": [
+  {
+   "title": "Cross-Sell Lift",
+   "desc": "Offer freight and warehousing to existing express shippers"
+  },
+  {
+   "title": "Credit Control",
+   "desc": "Group-level exposure view across all service lines"
+  },
+  {
+   "title": "Billing Accuracy",
+   "desc": "Fewer disputes, duplicate invoices and misrouted notices"
+  },
+  {
+   "title": "Delivery Efficiency",
+   "desc": "Clean addresses cut failed and repeat deliveries"
+  },
+  {
+   "title": "Customs Compliance",
+   "desc": "Consistent importer and exporter identity for filings"
+  }
+ ]
+}
