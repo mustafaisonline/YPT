@@ -6,3 +6,4 @@ healthcare
 pharma
 energy
 government
+education

@@ -1,0 +1,138 @@
+{
+ "slug": "education",
+ "label": "Education",
+ "pill": "EDUCATION &amp; UNIVERSITIES",
+ "pill_icon": "cap",
+ "hero_icon": "cap",
+ "org": "university",
+ "org_cap": "University",
+ "ent": "student",
+ "ents": "students",
+ "title2": "for Education",
+ "tag_a": "Know Your Student.",
+ "chan_icons": [
+  "users",
+  "cap",
+  "laptop",
+  "gift",
+  "building"
+ ],
+ "hub_icons": [
+  "users",
+  "cap",
+  "laptop",
+  "coin",
+  "gift",
+  "building"
+ ],
+ "regs_short": [
+  "PDPA",
+  "MQA",
+  "GDPR"
+ ],
+ "tile": "One student from enquiry to alumni.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "5 Million+ Student, Applicant & Alumni Records Unified",
+ "scale_basis": "Estimate: a large university or education group accumulates millions of enquiry, applicant, student, alumni and donor records over decades; records is the right unit. Higher-ed MDM context: https://profisee.com/solutions/industries/higher-education/",
+ "channels": [
+  {
+   "name": "Admissions & Recruitment",
+   "account": "Enquiry Account A",
+   "usertype": "Prospective Student",
+   "icon_hint": "user-plus"
+  },
+  {
+   "name": "Student Information System",
+   "account": "Student Account B",
+   "usertype": "Enrolled Student",
+   "icon_hint": "graduation-cap"
+  },
+  {
+   "name": "Learning Platform",
+   "account": "LMS Account C",
+   "usertype": "Online Learner",
+   "icon_hint": "book-open"
+  },
+  {
+   "name": "Alumni & Advancement",
+   "account": "Alumni Account D",
+   "usertype": "Alumnus / Donor",
+   "icon_hint": "award"
+  },
+  {
+   "name": "HR & Staff Systems",
+   "account": "Staff Account E",
+   "usertype": "Student-Employee",
+   "icon_hint": "briefcase"
+  }
+ ],
+ "hub": [
+  "Admissions CRM",
+  "Student Records",
+  "Learning Platform",
+  "Finance & Fees",
+  "Alumni & Giving",
+  "HR & Staff"
+ ],
+ "pains": [
+  {
+   "title": "Split Student View",
+   "desc": "Applicant, student and alumnus are separate people"
+  },
+  {
+   "title": "Weak Retention Insight",
+   "desc": "At-risk learners spotted too late across systems"
+  },
+  {
+   "title": "Lost Lifetime Value",
+   "desc": "Alumni and donor ties break after graduation"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024)",
+  "Malaysian Qualifications Agency (MQA) reporting",
+  "GDPR (international students)",
+  "Singapore PDPA",
+  "FERPA (US-linked programmes)"
+ ],
+ "stats": [
+  {
+   "fact": "Experian notes poor-quality international data entering CRMs through many entry points, languages and countries creates significant data quality problems in higher education.",
+   "url": "https://www.experian.co.uk/business/industry/data-management/higher-education/index"
+  },
+  {
+   "fact": "University of Sunderland case: rules-based dedupe found several thousand previously undetected duplicates because CRM matching only used name and email (vendor-reported).",
+   "url": "https://dqglobal.com/case-studies/university-of-sunderland"
+  }
+ ],
+ "tco_total_usd_m": 8,
+ "tco_reasoning": "Estimate: about 5M records is tiny versus 1B so licence and cloud are low; fixed implementation across admissions, SIS, LMS and alumni systems sets a floor near a quarter of the airline figure.",
+ "impl_team": "6-10",
+ "ops_team": "3-4",
+ "impl_months": "9-12",
+ "key_question": "When a person applies, studies, graduates or donates, do you know they are one learner with one relationship across your whole institution?",
+ "outcome": "One student golden record from enquiry to alumnus for better recruitment, retention and lifelong engagement.",
+ "impacts": [
+  {
+   "title": "Higher Conversion",
+   "desc": "Track every enquiry through to enrolment cleanly"
+  },
+  {
+   "title": "Better Retention",
+   "desc": "Spot at-risk students using a joined-up view"
+  },
+  {
+   "title": "Alumni Value",
+   "desc": "Keep graduates engaged for giving and referrals"
+  },
+  {
+   "title": "Reporting Trust",
+   "desc": "Accurate regulator and ranking submissions"
+  },
+  {
+   "title": "Lower Waste",
+   "desc": "No duplicate mailings or repeated data entry"
+  }
+ ]
+}
