@@ -1,0 +1,138 @@
+{
+ "slug": "transit",
+ "label": "Public Transport",
+ "pill": "PUBLIC TRANSPORT &amp; RAIL",
+ "pill_icon": "train",
+ "hero_icon": "train",
+ "org": "transport operator",
+ "org_cap": "Transport Operator",
+ "ent": "commuter",
+ "ents": "commuters",
+ "title2": "for Transport",
+ "tag_a": "Know Your Commuter.",
+ "chan_icons": [
+  "card",
+  "phone",
+  "users",
+  "train",
+  "car"
+ ],
+ "hub_icons": [
+  "train",
+  "bus",
+  "ticket",
+  "card",
+  "users",
+  "car"
+ ],
+ "regs_short": [
+  "PDPA",
+  "Indonesia PDP",
+  "GDPR"
+ ],
+ "tile": "One commuter across fare cards, app and passes.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "20 Million+ Commuter & Fare-Card Records Processed",
+ "scale_basis": "Estimate: Prasarana alone averaged ~1.31M daily passenger trips in 2025, so a national rail/bus operator holds ~15-25M card, app and account records; trips (hundreds of millions/year) are the transaction unit - https://paultan.org/2025/01/17/prasarana-reached-all-time-high-of-1-18-million-trips-daily-on-train-bus-services-in-2024-up-24-from-2023",
+ "channels": [
+  {
+   "name": "Stored-Value Card",
+   "account": "Account A",
+   "usertype": "Card Commuter",
+   "icon_hint": "credit-card"
+  },
+  {
+   "name": "Mobile Ticketing App",
+   "account": "Account B",
+   "usertype": "App Rider",
+   "icon_hint": "smartphone"
+  },
+  {
+   "name": "Concession / Pass",
+   "account": "Account C",
+   "usertype": "Student or Senior",
+   "icon_hint": "id-card"
+  },
+  {
+   "name": "Intercity Rail Booking",
+   "account": "Account D",
+   "usertype": "Intercity Passenger",
+   "icon_hint": "train"
+  },
+  {
+   "name": "Parking & Feeder",
+   "account": "Account E",
+   "usertype": "Park-and-Ride User",
+   "icon_hint": "parking"
+  }
+ ],
+ "hub": [
+  "Urban Rail",
+  "Bus Services",
+  "Intercity Rail",
+  "Fare Cards & Wallets",
+  "Concessions",
+  "Parking & Feeder"
+ ],
+ "pains": [
+  {
+   "title": "Anonymous Riders",
+   "desc": "Cards and apps never tied to one person"
+  },
+  {
+   "title": "Limited Visibility",
+   "desc": "No view of journeys across modes"
+  },
+  {
+   "title": "Missed Value",
+   "desc": "Weak targeting of passes and concessions"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024)",
+  "Singapore PDPA",
+  "Indonesia PDP Law 2022",
+  "GDPR (EU principles)",
+  "ISO/IEC 27001"
+ ],
+ "stats": [
+  {
+   "fact": "Prasarana averaged about 1.31M daily passengers in 2025, up 11% from 1.18M in 2024",
+   "url": "https://myrapid.com.my/bus-train/ridership"
+  },
+  {
+   "fact": "Gartner: poor data quality costs organisations at least US$12.9M a year on average",
+   "url": "https://www.gartner.com/en/data-analytics/topics/data-quality"
+  }
+ ],
+ "tco_total_usd_m": 9,
+ "tco_reasoning": "My estimate: about 20M records with simpler hierarchies and mostly pseudonymous cards, so about 27% of 33.75.",
+ "impl_team": "8-10",
+ "ops_team": "3-4",
+ "impl_months": "10-14",
+ "key_question": "When a commuter taps in on any train, bus or app, do you know who they are and how they travel across your whole network?",
+ "outcome": "One golden commuter record that links cards, apps and passes to plan service and target concessions.",
+ "impacts": [
+  {
+   "title": "Network Planning",
+   "desc": "Journey-level demand across rail, bus and feeder"
+  },
+  {
+   "title": "Concession Control",
+   "desc": "Verify eligibility once and stop misuse"
+  },
+  {
+   "title": "Fare Revenue",
+   "desc": "Target passes at frequent single-ticket riders"
+  },
+  {
+   "title": "Service Recovery",
+   "desc": "Notify the right riders during disruptions"
+  },
+  {
+   "title": "Privacy Assurance",
+   "desc": "Consent and retention managed on one record"
+  }
+ ]
+}
