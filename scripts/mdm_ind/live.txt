@@ -1,2 +1,3 @@
 banking
 insurance
+telecom

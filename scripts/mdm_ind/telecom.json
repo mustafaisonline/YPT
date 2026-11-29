@@ -1,0 +1,138 @@
+{
+ "slug": "telecom",
+ "label": "Telecom",
+ "pill": "TELECOMMUNICATIONS",
+ "pill_icon": "signal",
+ "hero_icon": "signal",
+ "org": "telco",
+ "org_cap": "Telco",
+ "ent": "subscriber",
+ "ents": "subscribers",
+ "title2": "for Telcos",
+ "tag_a": "Know Your Subscriber.",
+ "chan_icons": [
+  "phone",
+  "tel",
+  "wifi",
+  "building",
+  "wallet"
+ ],
+ "hub_icons": [
+  "phone",
+  "tel",
+  "wifi",
+  "building",
+  "wallet",
+  "store"
+ ],
+ "regs_short": [
+  "PDPA",
+  "MCMC SIM Registration",
+  "CMA 1998"
+ ],
+ "tile": "One subscriber across SIM, broadband and app.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "30 Million+ Subscriber, Device & Account Records Processed",
+ "scale_basis": "CelcomDigi reported about 20.4M subscribers at end-2024 (Maxis 9.7M); with accounts, SIMs and devices, a large operator holds 30M+ records. https://corporate.celcomdigi.com/news/celcomdigi-closes-fy2024-with-stronger-performance-in-q4-poised-for-growth-as-market-leader",
+ "channels": [
+  {
+   "name": "Mobile Prepaid",
+   "account": "SIM A",
+   "usertype": "Prepaid User",
+   "icon_hint": "smartphone"
+  },
+  {
+   "name": "Mobile Postpaid",
+   "account": "Account B",
+   "usertype": "Postpaid Subscriber",
+   "icon_hint": "phone"
+  },
+  {
+   "name": "Home Broadband",
+   "account": "Account C",
+   "usertype": "Fibre Customer",
+   "icon_hint": "wifi"
+  },
+  {
+   "name": "Enterprise & SME",
+   "account": "Account D",
+   "usertype": "Business Contact",
+   "icon_hint": "briefcase"
+  },
+  {
+   "name": "Digital Wallet & App",
+   "account": "Profile E",
+   "usertype": "App User",
+   "icon_hint": "wallet"
+  }
+ ],
+ "hub": [
+  "Mobile Prepaid",
+  "Mobile Postpaid",
+  "Home Broadband",
+  "Enterprise",
+  "Digital App",
+  "Retail Stores"
+ ],
+ "pains": [
+  {
+   "title": "Fragmented Identity",
+   "desc": "Same person across SIMs, plans and brands"
+  },
+  {
+   "title": "Churn Blind Spots",
+   "desc": "Household value and churn risk are invisible"
+  },
+  {
+   "title": "Missed Value",
+   "desc": "Convergence bundles miss the true account holder"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024)",
+  "MCMC Mandatory Standard on Registration of Prepaid SIM",
+  "Communications and Multimedia Act 1998",
+  "GDPR",
+  "ISO/IEC 27001"
+ ],
+ "stats": [
+  {
+   "fact": "CelcomDigi had 5.79M postpaid and 12.86M prepaid subscribers at Q4 2024, so prepaid identity is the largest data challenge",
+   "url": "https://corporate.celcomdigi.com/news/celcomdigi-closes-fy2024-with-stronger-performance-in-q4-poised-for-growth-as-market-leader"
+  },
+  {
+   "fact": "Maxis had 9.7M subscribers in FY2024",
+   "url": "https://www.maxis.com.my/en/about-maxis/newsroom/2025/february/maxis-builds-on-growth-momentum-with-strong-fy2024-performance/"
+  }
+ ],
+ "tco_total_usd_m": 22,
+ "tco_reasoning": "Estimate: 30M+ subscriber records with high prepaid churn and many BSS/CRM systems; about two thirds of the airline cost.",
+ "impl_team": "12-16",
+ "ops_team": "4-5",
+ "impl_months": "14-18",
+ "key_question": "When a subscriber contacts you on any plan, SIM or channel, do you know who they truly are and everything they hold with you?",
+ "outcome": "One golden subscriber record across mobile, broadband and digital that drives retention and convergence upsell.",
+ "impacts": [
+  {
+   "title": "Lower Churn",
+   "desc": "Household view flags at-risk subscribers early"
+  },
+  {
+   "title": "Convergence Sales",
+   "desc": "Bundle mobile, broadband and digital correctly"
+  },
+  {
+   "title": "Cleaner SIM Data",
+   "desc": "Verified identity behind every registered SIM"
+  },
+  {
+   "title": "Better Service",
+   "desc": "Agents see every plan and past issue instantly"
+  },
+  {
+   "title": "Campaign Savings",
+   "desc": "No duplicate offers to the same person"
+  }
+ ]
+}
