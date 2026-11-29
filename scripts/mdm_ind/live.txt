@@ -4,3 +4,4 @@ telecom
 retail
 healthcare
 pharma
+energy

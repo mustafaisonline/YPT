@@ -1,0 +1,138 @@
+{
+ "slug": "energy",
+ "label": "Energy &amp; Utilities",
+ "pill": "ENERGY &amp; UTILITIES",
+ "pill_icon": "zap",
+ "hero_icon": "zap",
+ "org": "utility",
+ "org_cap": "Utility",
+ "ent": "customer",
+ "ents": "customers",
+ "title2": "for Utilities",
+ "tag_a": "Know Your Customer.",
+ "chan_icons": [
+  "home",
+  "factory",
+  "phone",
+  "sun",
+  "headset"
+ ],
+ "hub_icons": [
+  "doc",
+  "gauge",
+  "phone",
+  "sun",
+  "car",
+  "headset"
+ ],
+ "regs_short": [
+  "PDPA",
+  "Energy Commission Act",
+  "GDPR"
+ ],
+ "tile": "One customer across billing, meters, solar and EV.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "11 Million+ Customer Accounts & Meter Records Processed",
+ "scale_basis": "Tenaga Nasional supplies over 11 million customers (Sept 2025), the largest ASEAN-region single-utility example; account records plus premises/meter/billing records are the right unit, not transactions. https://www.tnb.com.my/about-tnb/corporate-profile/",
+ "channels": [
+  {
+   "name": "Residential Billing",
+   "account": "Premise Account A",
+   "usertype": "Home Customer",
+   "icon_hint": "home"
+  },
+  {
+   "name": "Commercial & Industrial",
+   "account": "Contract Account B",
+   "usertype": "Business Customer",
+   "icon_hint": "factory"
+  },
+  {
+   "name": "Mobile App & Portal",
+   "account": "Digital Account C",
+   "usertype": "App User",
+   "icon_hint": "smartphone"
+  },
+  {
+   "name": "Solar & EV Programmes",
+   "account": "Prosumer Account D",
+   "usertype": "Solar / EV Customer",
+   "icon_hint": "sun"
+  },
+  {
+   "name": "Contact Centre & Field",
+   "account": "Service Account E",
+   "usertype": "Fault Reporter",
+   "icon_hint": "headset"
+  }
+ ],
+ "hub": [
+  "Billing & CIS",
+  "Smart Metering",
+  "Mobile App",
+  "Solar & Net Metering",
+  "EV Charging",
+  "Contact Centre"
+ ],
+ "pains": [
+  {
+   "title": "Duplicate Accounts",
+   "desc": "One customer, many premises and contracts, no link"
+  },
+  {
+   "title": "Blind Outages",
+   "desc": "Cannot reach affected customers by one trusted contact"
+  },
+  {
+   "title": "Untapped Services",
+   "desc": "Solar, EV and efficiency offers miss the right people"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024)",
+  "Energy Commission Act / ST consumer codes",
+  "Singapore PDPA",
+  "GDPR",
+  "ISO/IEC 27001"
+ ],
+ "stats": [
+  {
+   "fact": "TNB reports over 11 million customers, of whom up to 90% are domestic, illustrating the account volume a single utility must reconcile.",
+   "url": "https://www.tnb.com.my/about-tnb/corporate-profile/"
+  },
+  {
+   "fact": "General benchmark: poor data quality costs organisations about US$12.9M a year on average (Gartner, widely cited).",
+   "url": "https://www.veeva.com/eu/resources/navigating-customer-data-fragmentation-in-biopharma/"
+  }
+ ],
+ "tco_total_usd_m": 12,
+ "tco_reasoning": "Estimate: about 11M customer records is roughly 1% of 1B so licence and cloud drop steeply; fixed integration to CIS, AMI and app platforms keeps it near a third of the airline figure.",
+ "impl_team": "8-12",
+ "ops_team": "3-4",
+ "impl_months": "10-14",
+ "key_question": "When a customer calls, pays or reports an outage on any channel, do you know who they are across every premise, meter and service you supply?",
+ "outcome": "One golden customer record linking premises, meters and services for faster service and smarter energy offers.",
+ "impacts": [
+  {
+   "title": "Outage Response",
+   "desc": "Reach the right customer instantly when supply fails"
+  },
+  {
+   "title": "Billing Accuracy",
+   "desc": "Fewer disputes from duplicate or mismatched accounts"
+  },
+  {
+   "title": "Energy Cross-sell",
+   "desc": "Target solar, EV and efficiency offers by true profile"
+  },
+  {
+   "title": "Arrears Control",
+   "desc": "See total exposure of one customer across accounts"
+  },
+  {
+   "title": "Service Cost",
+   "desc": "Fewer repeat calls and manual account fixes"
+  }
+ ]
+}
