@@ -1,0 +1,138 @@
+{
+ "slug": "insurance",
+ "label": "Insurance",
+ "pill": "INSURANCE &amp; TAKAFUL",
+ "pill_icon": "umbrella",
+ "hero_icon": "umbrella",
+ "org": "insurer",
+ "org_cap": "Insurer",
+ "ent": "policyholder",
+ "ents": "policyholders",
+ "title2": "for Insurers",
+ "tag_a": "Know Your Policyholder.",
+ "chan_icons": [
+  "heart",
+  "car",
+  "users",
+  "doc",
+  "phone"
+ ],
+ "hub_icons": [
+  "heart",
+  "car",
+  "stetho",
+  "users",
+  "landmark",
+  "doc"
+ ],
+ "regs_short": [
+  "PDPA",
+  "BNM Customer Info",
+  "GDPR"
+ ],
+ "tile": "One policyholder across life, general and claims.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "25 Million+ Policy & Customer Records Processed",
+ "scale_basis": "Estimate: records (not transactions) are the right unit; a large regional life and general insurer holds tens of millions of policy and party records; a life insurer cited had nearly 200 acquired companies' systems. https://www.ataccama.com/customer-story/prudential-unifies-data-with-master-data-management-for-360-degree-customer-view",
+ "channels": [
+  {
+   "name": "Life Insurance",
+   "account": "Policy A",
+   "usertype": "Life Policyholder",
+   "icon_hint": "heart"
+  },
+  {
+   "name": "General Insurance",
+   "account": "Policy B",
+   "usertype": "Motor / Home Insured",
+   "icon_hint": "car"
+  },
+  {
+   "name": "Agency & Bancassurance",
+   "account": "Policy C",
+   "usertype": "Agent-Sold Client",
+   "icon_hint": "users"
+  },
+  {
+   "name": "Claims",
+   "account": "Claim D",
+   "usertype": "Claimant",
+   "icon_hint": "file-check"
+  },
+  {
+   "name": "Digital & Direct",
+   "account": "Account E",
+   "usertype": "Online Buyer",
+   "icon_hint": "smartphone"
+  }
+ ],
+ "hub": [
+  "Life Insurance",
+  "General Insurance",
+  "Health & Medical",
+  "Agency Channel",
+  "Bancassurance",
+  "Claims"
+ ],
+ "pains": [
+  {
+   "title": "Duplicate Policyholders",
+   "desc": "Same person held as many parties across policy systems"
+  },
+  {
+   "title": "Blind Claims",
+   "desc": "Claims and fraud checks lack the full customer history"
+  },
+  {
+   "title": "Lost Renewals",
+   "desc": "Missed lapse risk and cross-policy retention"
+  }
+ ],
+ "regulations": [
+  "BNM Policy Document on Management of Customer Information",
+  "Malaysia PDPA 2010 (amended 2024)",
+  "Financial Services Act 2013 / Islamic Financial Services Act 2013",
+  "GDPR",
+  "IFRS 17"
+ ],
+ "stats": [
+  {
+   "fact": "A Midwestern insurer reached a deduplicated single view for about 90% of customers, rising above 99% after tuning (vendor case study)",
+   "url": "https://www.precisely.com/app/uploads/2025/04/CS_Blinded_Leading-Midwestern-Insurance-Company_250429_E_final.pdf"
+  },
+  {
+   "fact": "A life insurer that acquired nearly 200 companies suffered siloed systems and duplicate records (vendor case study)",
+   "url": "https://www.ataccama.com/customer-story/prudential-unifies-data-with-master-data-management-for-360-degree-customer-view"
+  }
+ ],
+ "tco_total_usd_m": 18,
+ "tco_reasoning": "Estimate: about 25M party records but many legacy policy admin systems to integrate; roughly half the airline cost.",
+ "impl_team": "12-16",
+ "ops_team": "4-5",
+ "impl_months": "14-18",
+ "key_question": "When a policyholder calls, claims or renews through any channel, do you know every policy, claim and relationship they have across your group?",
+ "outcome": "One golden policyholder record that unites life, general and health relationships for retention, claims and compliance.",
+ "impacts": [
+  {
+   "title": "Better Retention",
+   "desc": "Spot lapse risk across all of a household's policies"
+  },
+  {
+   "title": "Fraud Detection",
+   "desc": "Link claims and parties across lines of business"
+  },
+  {
+   "title": "Cross-Sell",
+   "desc": "Bundle life, health and general cover accurately"
+  },
+  {
+   "title": "Faster Claims",
+   "desc": "Instant verified identity and policy history"
+  },
+  {
+   "title": "Regulatory Trust",
+   "desc": "Clean customer data for PDPA and IFRS 17 reporting"
+  }
+ ]
+}

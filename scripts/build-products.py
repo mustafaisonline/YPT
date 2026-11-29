@@ -19,7 +19,7 @@ head = head.replace('<title>The YPT Agents | Character Design</title>', '<title>
 head = head.replace('<a href="agents.html" class="on">', '<a href="agents.html">')
 head = head.replace('<a href="products.html">', '<a href="products.html" class="on">')
 head = head.replace('<a class="btn btn--solid" href="index.html">See them on the homepage <span class="arr">→</span></a>', '<a class="btn btn--solid" href="contact.html">Talk to us <span class="arr">→</span></a>')
-head = head.replace('</head>', '    <link rel="stylesheet" href="css/products.css?v=4">\n    <link rel="stylesheet" href="css/mdm-deck.css?v=10">\n</head>', 1)
+head = head.replace('</head>', '    <link rel="stylesheet" href="css/products.css?v=5">\n    <link rel="stylesheet" href="css/mdm-deck.css?v=10">\n</head>', 1)
 foot = foot.replace('<script type="module" src="js/agents3d.js', '<script src="js/products.js?v=2" defer></script>\n<script type="module" src="js/agents3d.js', 1)
 
 CK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'

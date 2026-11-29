@@ -302,3 +302,8 @@ a.ps-ready:hover, a.ps-ready:focus-visible { transform: translateY(-2px); box-sh
     .ps-fs .ps-dbtn svg { width: 20px; height: 20px; }
     .ps-fs .ps-deckbar [data-dgo="-1"] { order: -1; } .ps-fs .ps-deckbar [data-dgo="1"] { order: 1; } .ps-fs .ps-fsbtn { order: 2; }
 }
+
+/* the industry decks: a full-width band of their own under the two product groups */
+.pt-cat-mdmx { grid-column: 1 / -1; flex-basis: 100%; width: 100%; }
+.pt-cat-mdmx .pt-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.pt.pt-loading { opacity: 0.6; cursor: progress; }

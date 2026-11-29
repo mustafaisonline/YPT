@@ -105,12 +105,17 @@ def numbers(I):
 
 # ---------------------------------------------------------------- helpers
 def two(name):
-    if ' / ' in name: return name.replace(' / ', ' /<br>', 1)
-    if ' &amp; ' in name: return name.replace(' &amp; ', ' &amp;<br>', 1)
+    """break a name over two lines as evenly as the spaces allow; a lone '/' or '&' stays at the end of the first line"""
+    disp = lambda t: len(t.replace('&amp;', '&'))
     w = name.split(' ')
     if len(w) < 2: return name
-    k = max(1, len(w) // 2) if len(w) > 2 else 1
-    return ' '.join(w[:k]) + '<br>' + ' '.join(w[k:])
+    best = None
+    for k in range(1, len(w)):
+        a, b = ' '.join(w[:k]), ' '.join(w[k:])
+        if w[k] in ('/', '&amp;', '&'): continue
+        m = max(disp(a), disp(b))
+        if best is None or m < best[0]: best = (m, a, b)
+    return best[1] + '<br>' + best[2] if best else name
 
 
 def fs_for(name, lim=(12, 14), sizes=(27, 24, 21)):
@@ -123,7 +128,7 @@ def esc(s):
 
 
 def cap(s):
-    return s[:1].upper() + s[1:]
+    return ' '.join(w[:1].upper() + w[1:] for w in s.split(' '))
 
 
 def bold_key(q, org):
@@ -180,7 +185,9 @@ def s2(I):
     boxes = ''
     for i, (c, (x, y)) in enumerate(zip(I['channels'], pos)):
         acct = c['account'] if len(c['account']) <= 15 else f'Account {"ABCDE"[i]}'
-        boxes += f'<div class="dk-chan a" style="left:{x}px;top:{y}px;--d:{500 + i * 90}">{ic(I["chan_icons"][i], 50, cols[i], 1.9)}<b style="font-size:{fs_for(two(esc(c["name"])))}px">{two(esc(c["name"]))}</b><small>({esc(acct)})<br>({esc(c["usertype"])})</small></div>'
+        L = max(len(acct), len(c['usertype'])) + 2
+        sf = 19 if L <= 17 else 16 if L <= 20 else 14
+        boxes += f'<div class="dk-chan a" style="left:{x}px;top:{y}px;--d:{500 + i * 90}">{ic(I["chan_icons"][i], 50, cols[i], 1.9)}<b style="font-size:{fs_for(two(esc(c["name"])))}px">{two(esc(c["name"]))}</b><small style="font-size:{sf}px">({esc(acct)})<br>({esc(c["usertype"])})</small></div>'
     lines = '<circle class="dk-flow" cx="1065" cy="650" r="252" stroke="#7fa2e8" style="--d:0s"/>'
     sub = I.get('s2_sub') or f'{cap(ents)} engage with your {org} through multiple channels and business units, but are often treated as different people.'
     return f'''{ghost_plane(False)}{wave(150)}{LOGO}
@@ -230,7 +237,7 @@ def s4(I):
         a, b = out.split(' across ', 1); out = f'{a} <em>across {b}</em>'
     return f'''{ghost_plane(False)}{wave(170)}{LOGO}
 <div class="dk-pad">{head('THE BUSINESS IMPACT', f'Recognize the {cap(ent)}.', None, None, 1600, 62).replace(f'Recognize the {cap(ent)}.', f'Recognize the {cap(ent)}. <em>Unlock Greater Value.</em>')}
-<p class="dk-sub a" style="--d:160;max-width:1500px;font-size:30px">Turn a fragmented {ent} journey into a connected, personalized and higher-value relationship across your {org} business.</p>
+<p class="dk-sub a" style="--d:160;max-width:1500px;font-size:30px">Turn a fragmented {ent} journey into a connected, personalized and higher-value relationship across your {org}.</p>
 <div class="dk-imps">{cs}</div>
 <div class="dk-outcome a" style="--d:900">{ic('target', 84, '#fff', 1.7)}<i></i><p><b>The Outcome:</b> {out}</p></div></div>'''
 
@@ -265,7 +272,7 @@ def s5(I):
     return f'''{ghost_plane(False)}{wave(100)}{LOGO}
 <div class="dk-pad dk-pad-t">{head('INVESTMENT &amp; TCO', f'Enterprise {cap(I["ent"])} MDM – 5-Year TCO Benchmark', None, None, 1560, 60)}
 <p class="dk-h2 a" style="--d:140">Designed for {esc(I['scale_label'])}</p>
-<p class="dk-sub dk-sub-s a" style="--d:180;max-width:1560px">A comparative investment view for leading MDM platforms to process large-scale {I['ent']} and transactional data across your {I['org']} business (cloud).</p></div>
+<p class="dk-sub dk-sub-s a" style="--d:180;max-width:1560px">A comparative investment view for leading MDM platforms to process large-scale {I['ent']} and transactional data across your {I['org']} (cloud).</p></div>
 <section class="dk-panel dk-col a" style="--d:260;left:110px;top:326px;width:660px;height:520px"><h3>Leading MDM Platforms <small>(Customer MDM)</small></h3>{pl}</section>
 <section class="dk-panel dk-col a" style="--d:340;left:796px;top:326px;width:660px;height:520px"><h3>5-Year TCO <small>(Expected Scenario)</small></h3>
 <div class="dk-big"><b>US$ <em>{money(N['T'])} Million</em></b><span>Total Cost of Ownership (5 Years)</span></div>
