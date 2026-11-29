@@ -93,16 +93,11 @@ def scene(big=True):
   {cl}
   <g class="dk-plane-far"><path d="M1330 250 C1500 214 1640 176 1790 150" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/><path d="M1380 238 C1520 204 1650 170 1790 150" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
     <use href="#dk-plane" x="1720" y="108" width="210" height="77" transform="rotate(-12 1820 146)"/></g>
-  <g class="dk-airport">
-    <rect x="1500" y="640" width="420" height="330" fill="#dbe4f4"/><rect x="1500" y="640" width="420" height="22" fill="#c4d0e8"/>
-    <g fill="#a9bde3" opacity=".8">''' + ''.join(f'<rect x="{1520 + i * 52}" y="{690 + (i % 2) * 6}" width="38" height="26" rx="3"/>' for i in range(8)) + '''</g>
-    <path d="M1580 660 L1730 660 L1730 820 L1580 800Z" fill="#b6c6e6"/><path d="M1600 676 h110 v90 h-110z" fill="#8fb3ea" opacity=".7"/>
-  </g>
   <path d="M0 880 L1920 840 L1920 1080 L0 1080Z" fill="#c6cde0"/>
   <path d="M0 880 L1920 840 L1920 856 L0 898Z" fill="#aab3cc"/>
   <path d="M0 990 L1920 930" stroke="#ffd25e" stroke-width="7" stroke-dasharray="90 60" opacity=".95"/>
   <g fill="#ff6a13"><path d="M1260 892 l12 -34 l12 34z"/><path d="M1318 884 l10 -28 l10 28z"/><path d="M1032 910 l10 -28 l10 28z"/></g>
-  <g class="dk-bigplane"><use class="dk-plane" href="#dk-plane" x="1060" y="596" width="880" height="316"/></g>
+  <g class="dk-bigplane"><image class="dk-plane" href="img/products/mdm/plane-gate.webp" x="1010" y="470" width="910" height="538" preserveAspectRatio="xMidYMid meet"/></g>
 </svg>'''
     return s
 
@@ -113,7 +108,7 @@ def wave(h=190):
 
 def ghost_plane(plane=True):
     """a quiet airport glow for the content slides"""
-    pl = '<use href="#dk-plane" x="1330" y="800" width="620" height="222" opacity=".9"/>' if plane else ''
+    pl = '<image href="img/products/mdm/plane-gate.webp" x="1290" y="700" width="640" height="378" opacity=".95"/>' if plane else ''
     return ('<svg class="dk-ghost" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
             '<rect width="1920" height="1080" fill="url(#dk-sky)" opacity=".9"/><circle cx="1500" cy="900" r="520" fill="url(#dk-sunr)"/>' + pl + '</svg>')
 
@@ -131,22 +126,7 @@ def head(kicker, line1, line2=None, sub=None, w=1380, fs=66, subw=None):
 
 
 # ---------------------------------------------------------------- traveller (flat vector person)
-TRAVELLER = '''<svg class="dk-trav" viewBox="0 0 380 540" aria-hidden="true">
-<path d="M104 330 L90 540 H130 L142 322Z M276 330 L290 540 H250 L238 322Z" fill="#3b3a33"/>
-<path d="M36 540 V420 C36 356 92 318 148 306 L232 306 C288 318 344 356 344 420 V540Z" fill="#7c6a45"/>
-<path d="M36 540 V420 C36 392 48 370 66 354 L72 540Z" fill="#6a5a3a"/>
-<path d="M150 306 L190 372 L230 306Z" fill="#fff"/>
-<path d="M164 262 h52 v44 q-26 26 -52 0z" fill="#dca57d"/>
-<ellipse cx="190" cy="196" rx="66" ry="80" fill="#efbf98"/><ellipse cx="124" cy="206" rx="9" ry="17" fill="#e5ae86"/><ellipse cx="256" cy="206" rx="9" ry="17" fill="#e5ae86"/>
-<path d="M122 190 C112 118 156 92 196 98 C244 94 268 140 258 192 C248 160 226 148 190 150 C156 150 132 164 122 190Z" fill="#1c1822"/>
-<path d="M150 112 C170 86 214 84 236 108 C206 98 178 100 150 112Z" fill="#1c1822"/>
-<path d="M146 194 q14 -9 28 -2 M206 192 q14 -7 28 2" stroke="#1c1822" stroke-width="5" fill="none" stroke-linecap="round"/>
-<ellipse cx="160" cy="210" rx="7" ry="9" fill="#2a1f1a"/><ellipse cx="220" cy="210" rx="7" ry="9" fill="#2a1f1a"/>
-<path d="M158 240 Q190 276 222 240Z" fill="#fff" stroke="#8a4a38" stroke-width="3" stroke-linejoin="round"/>
-<path d="M300 336 C336 372 332 424 292 448 L268 420 C292 400 292 376 278 356Z" fill="#7c6a45"/>
-<rect x="262" y="364" width="52" height="96" rx="10" fill="#0e1220" transform="rotate(14 288 412)"/><rect x="268" y="372" width="40" height="78" rx="6" fill="#2d6bf0" transform="rotate(14 288 412)"/>
-<ellipse cx="270" cy="446" rx="20" ry="15" fill="#efbf98" transform="rotate(-20 270 446)"/>
-</svg>'''
+TRAVELLER = '<img class="dk-trav" src="img/products/mdm/traveller.webp" alt="" width="400" height="437">'
 
 
 # ---------------------------------------------------------------- slides
@@ -264,7 +244,7 @@ def s5():
 <aside class="dk-res a" style="--d:420"><div class="dk-panel"><h3>Resource Requirement</h3>
 <div class="dk-res-i"><span>15+</span><p><b>Implementation Team</b>(15-20 Resources)</p></div><div class="dk-res-i"><span>5-6</span><p><b>Ongoing Operations Team</b>(5-6 Resources)</p></div></div>
 <div class="dk-dur"><small>Implementation Duration</small><b>18-24 Months</b><span>(Industry benchmark)</span></div></aside>
-<section class="dk-scope dk-panel a" style="--d:520"><div class="dk-scope-h">{ic('target', 60, '#ff6a13', 1.7)}<b>Benchmark<br>Scope &amp; Assumptions</b></div>{sc}</section>'''
+<section class="dk-scope dk-panel a" style="--d:520"><div class="dk-scope-h">{ic('target', 60, '#ff6a13', 1.7)}<b>Benchmark<br>Scope &amp; Assumptions</b></div>{sc}</section><p class="dk-caveat a" style="--d:950">* Competitor and industry figures (IBM, Informatica, Reltio, Semarchy) are indicative estimates based on publicly available information on the internet, not vendor quotes.</p>'''
 
 
 def s6():
@@ -294,7 +274,7 @@ def s6():
 <div class="dk-th"><div></div><div>Cost Component</div><div class="dk-nw">Industry (5 Years)<small>(Expected Scenario)</small></div><div>YPT Offering<small>(5 Years)</small></div><div>Change / Value</div></div>
 {tr}
 <div class="dk-tot-r a" style="--d:850"><b>Total 5-Year TCO</b><span>US$ 33.75M</span><span class="y">US$ 8.875M</span><span class="g">≈74% LOWER TCO</span></div></section>
-<section class="dk-dm a" style="--d:900"><div class="dk-dm-h">YPT DELIVERY<br>MODEL</div>{dl}</section>'''
+<section class="dk-dm a" style="--d:900"><div class="dk-dm-h">YPT DELIVERY<br>MODEL</div>{dl}</section><p class="dk-caveat a" style="--d:950">* Competitor and industry figures (IBM, Informatica, Reltio, Semarchy) are indicative estimates based on publicly available information on the internet, not vendor quotes.</p>'''
 
 
 def s7():
@@ -303,7 +283,7 @@ def s7():
     ct = [('globe', 'WEBSITE', '<a href="https://www.yourpartnertechnologies.com" target="_blank" rel="noopener">www.yourpartner<wbr>technologies.com</a>'),
           ('at', 'EMAIL', '<a href="mailto:sales@yourpartnertechnologies.com">sales@yourpartner<wbr>technologies.com</a>'),
           ('tel', 'PHONE', '<a href="tel:+601123209594">+60 11 2320 9594</a>'),
-          ('pin', 'OFFICE', '15-03A, One Jelatek Condominium, Jalan Jelatek, Kementah, Kuala Lumpur')]
+          ('pin', 'OFFICE', '15-03A, One Jelatek Condominium, Jalan Jelatek, Kementah, 54200 Kuala Lumpur')]
     cs = ''.join(f'<div class="dk-ct">{ic(icn, 62, "#fff", 1.7)}<div><small>{t}</small><b>{v}</b></div></div>' for icn, t, v in ct)
     return f'''{scene()}<div class="dk-fade dk-fade-r"></div>{wave(250)}
 <div class="dk-pad">

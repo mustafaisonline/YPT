@@ -54,7 +54,7 @@
 .dk-flow { fill: none; stroke-width: 4; stroke-linecap: round; }
 .dk-trav-wrap { position: absolute; left: 915px; top: 500px; width: 300px; height: 300px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 35%, #fff, #dbe8fb 85%); box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.6), 0 24px 46px -18px rgba(11, 31, 107, 0.6); }
 .dk-halo { position: absolute; left: -85px; top: 0; width: 490px; height: 490px; border-radius: 50%; background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, 0.85) 40%, rgba(214, 229, 252, 0) 72%); }
-.dk-trav { position: absolute; left: -10px; top: 6px; width: 320px; }
+.dk-trav { position: absolute; left: -64px; top: 18px; width: 400px; height: auto; max-width: none; }
 .dk-chan { position: absolute; width: 200px; height: 200px; padding: 18px 8px 0; text-align: center; border-radius: 30px; background: #fff; box-shadow: 0 16px 36px -16px rgba(11, 31, 107, 0.5); border: 2px solid #e1e9fb; }
 .dk-chan b { display: block; margin-top: 6px; font-size: 27px; letter-spacing: -0.02em; color: var(--navy); } .dk-chan small { margin-top: 4px; font-size: 19px; line-height: 1.22; color: var(--mut); }
 .dk-chan .dk-ic { display: block; margin: 0 auto; }
@@ -101,7 +101,7 @@
 .dk-res-i p { margin: 0; font-size: 20px; line-height: 1.25; color: var(--mut); } .dk-res-i b { display: block; font-size: 23px; color: var(--navy); }
 .dk-dur { margin-top: 18px; padding: 20px 20px; border-radius: 26px; background: #fff; border: 2px solid #e1e9fb; box-shadow: 0 18px 40px -22px rgba(11, 31, 107, 0.5); }
 .dk-dur small { font-size: 23px; font-weight: 700; color: var(--navy); } .dk-dur b { display: block; white-space: nowrap; font-size: 41px; letter-spacing: -0.02em; color: var(--or); margin: 6px 0 2px; } .dk-dur span { font-size: 21px; font-weight: 600; color: var(--navy); }
-.dk-scope { left: 110px; top: 866px; width: 1700px; height: 168px; padding: 0 22px; display: flex; align-items: center; }
+.dk-scope { left: 110px; top: 866px; width: 1700px; height: 150px; padding: 0 22px; display: flex; align-items: center; }
 .dk-scope-h { flex: none; display: flex; align-items: center; gap: 14px; padding-right: 22px; margin-right: 6px; border-right: 2px solid #e1e9fb; font-size: 24px; line-height: 1.15; color: var(--navy); white-space: nowrap; }
 .dk-scope-i { flex: 1; text-align: center; padding: 0 10px; border-right: 2px solid #eef2fb; } .dk-scope-i:last-child { border: 0; } .dk-scope-i .dk-ic { display: block; margin: 0 auto 4px; }
 .dk-scope-i b { display: block; font-size: 21px; line-height: 1.12; color: var(--navy); } .dk-scope-i small { font-size: 16px; line-height: 1.2; color: var(--mut); }
@@ -159,3 +159,5 @@
 .ps-rotate { display: none; margin: 0; text-align: center; font-size: 13px; color: var(--muted, #52607f); }
 @media (max-width: 720px) and (orientation: portrait) { .ps-rotate { display: block; } }
 .ps-fs .ps-rotate { display: none !important; }
+
+.dk-caveat { position: absolute; left: 110px; top: 1030px; margin: 0; padding: 5px 22px; z-index: 3; font-size: 20px; font-style: italic; color: #2a3a6e; background: #fff; border-radius: 22px; box-shadow: 0 6px 16px -8px rgba(11, 31, 107, 0.5); }
