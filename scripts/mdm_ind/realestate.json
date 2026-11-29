@@ -1,0 +1,138 @@
+{
+ "slug": "realestate",
+ "label": "Real Estate",
+ "pill": "REAL ESTATE &amp; PROPERTY",
+ "pill_icon": "home",
+ "hero_icon": "home",
+ "org": "property group",
+ "org_cap": "Property Group",
+ "ent": "buyer",
+ "ents": "buyers",
+ "title2": "for Real Estate",
+ "tag_a": "Know Your Buyer.",
+ "chan_icons": [
+  "home",
+  "building",
+  "key",
+  "store",
+  "landmark"
+ ],
+ "hub_icons": [
+  "home",
+  "key",
+  "building",
+  "store",
+  "bed",
+  "landmark"
+ ],
+ "regs_short": [
+  "PDPA",
+  "HDA 1966",
+  "AMLA 2001"
+ ],
+ "tile": "One buyer, tenant and owner across the portfolio.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "5 Million+ Buyer, Tenant & Lead Records Managed",
+ "scale_basis": "Estimate: a large developer-manager with townships, malls and residential management holds a few million lead, buyer, tenant and visitor records; records is the right unit. Single prospects often create 2-10 duplicate records. https://tractioncomplete.com/articles/duplicate-salesforce-data-real-estate/",
+ "channels": [
+  {
+   "name": "Sales Gallery / CRM",
+   "account": "Account A",
+   "usertype": "Property Buyer",
+   "icon_hint": "building"
+  },
+  {
+   "name": "Property Management",
+   "account": "Account B",
+   "usertype": "Resident Owner",
+   "icon_hint": "home"
+  },
+  {
+   "name": "Leasing",
+   "account": "Account C",
+   "usertype": "Tenant",
+   "icon_hint": "key"
+  },
+  {
+   "name": "Mall & Retail Loyalty",
+   "account": "Account D",
+   "usertype": "Shopper Member",
+   "icon_hint": "cart"
+  },
+  {
+   "name": "Mortgage & Agents",
+   "account": "Account E",
+   "usertype": "Agent-Referred Lead",
+   "icon_hint": "handshake"
+  }
+ ],
+ "hub": [
+  "Property Sales",
+  "Leasing",
+  "Property Management",
+  "Retail Malls",
+  "Hospitality",
+  "Mortgage Referral"
+ ],
+ "pains": [
+  {
+   "title": "Duplicate Leads",
+   "desc": "One buyer registered many times across launches"
+  },
+  {
+   "title": "Broken Journey",
+   "desc": "Buyer, owner and tenant never linked"
+  },
+  {
+   "title": "Missed Upsell",
+   "desc": "Owners not offered next project or services"
+  }
+ ],
+ "regulations": [
+  "Malaysia PDPA 2010 (amended 2024)",
+  "Housing Development (Control and Licensing) Act 1966",
+  "AMLA 2001 (Malaysia, real estate as reporting sector)",
+  "Singapore PDPA",
+  "GDPR"
+ ],
+ "stats": [
+  {
+   "fact": "Vendor-cited: duplicates can waste up to 25% of real estate marketing budgets (origin untraced).",
+   "url": "https://batchdata.io/blog/dirty-data-impacts-real-estate-pipelines"
+  },
+  {
+   "fact": "GTA Homes reduced its CRM data footprint by 57% through deduplication (vendor case study).",
+   "url": "https://tractioncomplete.com/stories/how-gta-homes-reduced-their-data-footprint-by-57-with-deduplication/"
+  }
+ ],
+ "tco_total_usd_m": 7,
+ "tco_reasoning": "My estimate: low millions of records and fewer source systems than airlines; sub-linear scaling gives roughly 6-8.",
+ "impl_team": "8-10",
+ "ops_team": "3-4",
+ "impl_months": "9-12",
+ "key_question": "When someone buys, leases or shops across your developments, do you know they are the same person and what they are worth to the group?",
+ "outcome": "A single golden record links buyer, resident, tenant and shopper, supporting AML checks, personalised launches and long-term loyalty.",
+ "impacts": [
+  {
+   "title": "Launch Efficiency",
+   "desc": "Dedupe leads to cut campaign waste per launch"
+  },
+  {
+   "title": "Repeat Buyers",
+   "desc": "Target existing owners for next project releases"
+  },
+  {
+   "title": "AML Readiness",
+   "desc": "One verified identity for buyer due diligence"
+  },
+  {
+   "title": "Resident Experience",
+   "desc": "Unified view across management, leasing and retail"
+  },
+  {
+   "title": "Collections Insight",
+   "desc": "See total exposure of owner across units"
+  }
+ ]
+}
