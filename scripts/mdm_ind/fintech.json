@@ -1,0 +1,138 @@
+{
+ "slug": "fintech",
+ "label": "Fintech &amp; Payments",
+ "pill": "FINTECH &amp; PAYMENTS",
+ "pill_icon": "wallet",
+ "hero_icon": "wallet",
+ "org": "fintech",
+ "org_cap": "Fintech",
+ "ent": "wallet user",
+ "ents": "wallet users",
+ "title2": "for Fintech",
+ "tag_a": "Know Your User.",
+ "chan_icons": [
+  "wallet",
+  "card",
+  "globe",
+  "coin",
+  "gift"
+ ],
+ "hub_icons": [
+  "wallet",
+  "card",
+  "globe",
+  "coin",
+  "up",
+  "gift"
+ ],
+ "regs_short": [
+  "BNM E-Money",
+  "AML / eKYC",
+  "PDPA"
+ ],
+ "tile": "One wallet user across pay, send, borrow and earn.",
+ "rec_word": "accounts",
+ "unit_word": "channel",
+ "scale_label": "60 Million+ Wallet Users & Accounts Processed",
+ "scale_basis": "Large SEA wallets/PSPs hold tens of millions of registered users (GCash cited at ~94M registered; Malaysia's top wallets ~21M combined customers per BNM via S&P) - https://www.spglobal.com/market-intelligence/en/news-insights/research/southeast-asia-e-money-market-report-shows-tech-firms-disrupting-banks",
+ "channels": [
+  {
+   "name": "E-Wallet App",
+   "account": "Account A",
+   "usertype": "Wallet Holder",
+   "icon_hint": "wallet"
+  },
+  {
+   "name": "Merchant Payments",
+   "account": "Account B",
+   "usertype": "Merchant Payer",
+   "icon_hint": "credit-card"
+  },
+  {
+   "name": "Remittance",
+   "account": "Account C",
+   "usertype": "Sender",
+   "icon_hint": "send"
+  },
+  {
+   "name": "Lending / BNPL",
+   "account": "Account D",
+   "usertype": "Borrower",
+   "icon_hint": "banknote"
+  },
+  {
+   "name": "Rewards & Loyalty",
+   "account": "Account E",
+   "usertype": "Member",
+   "icon_hint": "gift"
+  }
+ ],
+ "hub": [
+  "Wallet & Top-up",
+  "Merchant Acquiring",
+  "Remittance",
+  "BNPL & Lending",
+  "Investments",
+  "Rewards & Loyalty"
+ ],
+ "pains": [
+  {
+   "title": "Duplicate Wallets",
+   "desc": "Same person, many accounts and KYC records"
+  },
+  {
+   "title": "Fraud Blind Spots",
+   "desc": "No linked view of identity across products"
+  },
+  {
+   "title": "Missed Cross-Sell",
+   "desc": "Users stay on one product, not a full relationship"
+  }
+ ],
+ "regulations": [
+  "BNM Policy Document on E-Money",
+  "BNM AML/CFT/TFS Policy (eKYC)",
+  "Malaysia PDPA 2010 (amended 2024)",
+  "BNM RMiT",
+  "PCI DSS"
+ ],
+ "stats": [
+  {
+   "fact": "Gartner: poor data quality costs organisations at least US$12.9M a year on average",
+   "url": "https://www.gartner.com/en/data-analytics/topics/data-quality"
+  },
+  {
+   "fact": "Malaysia's top e-wallets (Boost, GrabPay, TNG) had ~21M combined customers per BNM data cited by S&P",
+   "url": "https://www.spglobal.com/market-intelligence/en/news-insights/research/southeast-asia-e-money-market-report-shows-tech-firms-disrupting-banks"
+  }
+ ],
+ "tco_total_usd_m": 18,
+ "tco_reasoning": "My estimate: fewer records than the airline but heavier security, eKYC, real-time and regulatory needs, so about 55% of 33.75.",
+ "impl_team": "12-16",
+ "ops_team": "4-5",
+ "impl_months": "14-18",
+ "key_question": "When a user pays, tops up or borrows on any product, do you know their one true identity, risk and value across your entire platform?",
+ "outcome": "A single verified wallet-user record that cuts duplicate KYC, fraud exposure and lifts products per user.",
+ "impacts": [
+  {
+   "title": "Fraud Reduction",
+   "desc": "Link identities across accounts to expose mule rings"
+  },
+  {
+   "title": "KYC Efficiency",
+   "desc": "Verify once, reuse across wallet, BNPL and remittance"
+  },
+  {
+   "title": "Cross-Sell",
+   "desc": "Offer lending and investing on a full spend profile"
+  },
+  {
+   "title": "Regulatory Trust",
+   "desc": "Auditable lineage for BNM and AML reporting"
+  },
+  {
+   "title": "User Retention",
+   "desc": "Consistent experience across every product"
+  }
+ ]
+}
