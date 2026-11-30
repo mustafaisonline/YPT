@@ -1229,8 +1229,8 @@
             '<div class="sc-card"><span class="promo-tag mono">Limited-time offer</span>' +
             '<strong>Any solution for <b>$100</b></strong><span class="sc-rest">for our first 500 customers</span>' +
             '<p>We build it with AI agents, and the solution we hand over is one you can talk to.</p>' +
-            '<a class="promo-go sc-go" href="https://yourpartnertechnologies.com/agentic/products.html">Claim your spot <span class="arr">→</span></a></div></div></div>';
-        var scCard = $('.sc-card', sc); if (scCard) { scCard.style.cursor = 'pointer'; scCard.addEventListener('click', function (e) { if (!e.target.closest('a')) location.href = 'https://yourpartnertechnologies.com/agentic/products.html'; }); }
+            '<a class="promo-go sc-go" href="https://yourpartnertechnologies.com/agentic/services.html">Claim your spot <span class="arr">→</span></a></div></div></div>';
+        var scCard = $('.sc-card', sc); if (scCard) { scCard.style.cursor = 'pointer'; scCard.addEventListener('click', function (e) { if (!e.target.closest('a')) location.href = 'https://yourpartnertechnologies.com/agentic/services.html'; }); }
         document.body.appendChild(sc);
         document.body.classList.add('sc-open');
         if (window.YPT_TOUR) window.YPT_TOUR.pause();
