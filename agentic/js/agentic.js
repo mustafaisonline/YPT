@@ -1053,28 +1053,59 @@
         setTimeout(function () { brand.classList.remove('spin'); }, 1950);
     });
 
-    // Full screen: one button in the header puts the whole page into the browser's full-screen mode;
-    // the same button (now a cross) or the Esc key brings it back. Shown only where the browser
-    // supports full screen for pages (iPhone Safari does not, so the button stays hidden there).
+    // Full screen: one button in the header puts the site into the browser's full-screen mode; the same button (now a cross)
+    // or the Esc key brings it back. A browser leaves full screen whenever a new page loads, so on entering full screen the
+    // site is shown inside one full-window frame (#fs-shell) that stays put while the pages inside it change. The button on
+    // every page inside the frame then talks to the outer page. Leaving full screen removes the frame and opens the page
+    // you were on. Shown only where the browser supports full screen for pages (iPhone Safari does not).
     var fsBtn = $('#fs-btn'), docEl = document.documentElement;
+    var outer = null;   // the outer page, when this page is the one inside the frame
+    try { if (window.parent !== window && window.parent.document.getElementById('fs-shell')) outer = window.parent; } catch (e) {}
     var fsReq = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
     var fsExit = document.exitFullscreen || document.webkitExitFullscreen;
-    if (fsBtn && fsReq && fsExit && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
-        var fsEl = function () { return document.fullscreenElement || document.webkitFullscreenElement; };
+    if (fsBtn && (outer || (fsReq && fsExit && (document.fullscreenEnabled || document.webkitFullscreenEnabled)))) {
+        var topDoc = outer ? outer.document : document;
+        var fsEl = function () { return topDoc.fullscreenElement || topDoc.webkitFullscreenElement; };
         var fsSync = function () {
             var on = !!fsEl();
             fsBtn.classList.toggle('on', on);
             fsBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Enter full screen');
             fsBtn.title = on ? 'Exit full screen' : 'Full screen';
         };
+        var shellCss = document.createElement('style');
+        shellCss.textContent = '#fs-shell{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483600;background:#fff}' +
+            'body.fs-shell-on{overflow:hidden}body.fs-shell-on>*:not(#fs-shell){visibility:hidden!important}';
+        if (!outer) document.head.appendChild(shellCss);
+        var openShell = function () {
+            if ($('#fs-shell')) return;
+            var f = document.createElement('iframe');
+            f.id = 'fs-shell'; f.title = 'Your Partner Technologies'; f.src = location.href;
+            f.setAttribute('allow', 'fullscreen'); f.setAttribute('allowfullscreen', '');
+            document.body.appendChild(f); document.body.classList.add('fs-shell-on');
+        };
+        var closeShell = function () {
+            var f = $('#fs-shell'); if (!f) return;
+            var href = location.href;
+            try { href = f.contentWindow.location.href; } catch (e) {}
+            document.body.classList.remove('fs-shell-on'); f.remove();
+            if (href !== location.href) location.replace(href);
+        };
         fsBtn.hidden = false;
         document.body.classList.add('has-fs'); // the industry picker sits to the left of this button
+        fsSync();
         fsBtn.addEventListener('click', function () {
-            var p = fsEl() ? fsExit.call(document) : fsReq.call(docEl);
+            var exit = topDoc.exitFullscreen || topDoc.webkitExitFullscreen, p;
+            if (fsEl()) p = exit.call(topDoc);
+            else { p = fsReq.call(docEl); Promise.resolve(p).then(openShell).catch(function () {}); return; }
             if (p && p.catch) p.catch(function () {});
         });
-        document.addEventListener('fullscreenchange', fsSync);
-        document.addEventListener('webkitfullscreenchange', fsSync);
+        topDoc.addEventListener('fullscreenchange', fsSync);
+        topDoc.addEventListener('webkitfullscreenchange', fsSync);
+        if (!outer) {
+            var onLeave = function () { if (!fsEl()) closeShell(); };
+            document.addEventListener('fullscreenchange', onLeave);
+            document.addEventListener('webkitfullscreenchange', onLeave);
+        }
     }
 
     // ------------------------------------------------------------------
