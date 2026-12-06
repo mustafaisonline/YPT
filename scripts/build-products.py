@@ -491,9 +491,9 @@ sheets = ''
 tilehtml = {c: '' for c, _, _ in CATS}
 for p in P:
     badge = f'<span class="pt-ag"><span data-ag="{p["ag"]}" data-v="head"></span></span>' if p['ag'] else ''
-    _tid, _short, _tag = (('mdmhub', 'Customer MDM', 'One golden record, with a deck for every industry.') if p['id'] == 'mdm' else (p['id'], p['short'], p['tag']))
+    _tid, _short, _tag = (('mdmhub', 'Custom Master Data Management (MDM)', 'One golden record, with a deck for every industry.') if p['id'] == 'mdm' else (p['id'], p['short'], p['tag']))
     tilehtml[p['cat']] += f'''
-                <button type="button" class="pt{' pt-soon' if p.get('soon') else ''}" id="{_tid}"{' disabled' if p.get('soon') else ' data-open="' + _tid + '" aria-haspopup="dialog"'} data-name="{p['name'] if p['id'] != 'mdm' else 'Customer MDM, one deck for every industry'}" data-who="{p['who']}" style="--c:{p['c']};--cd:{p['cd']};--soft:{p['soft']}">
+                <button type="button" class="pt{' pt-soon' if p.get('soon') else ''}" id="{_tid}"{' disabled' if p.get('soon') else ' data-open="' + _tid + '" aria-haspopup="dialog"'} data-name="{p['name'] if p['id'] != 'mdm' else 'Custom Master Data Management (MDM), one deck for every industry'}" data-who="{p['who']}" style="--c:{p['c']};--cd:{p['cd']};--soft:{p['soft']}">
                     {('<span class="pt-ic pt-logo"><img src="' + p['logo'] + '" alt="" width="74" height="74"></span>') if p.get('logo') else '<span class="pt-ic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[p['id']] + '</svg>' + badge + '</span>'}
                     <b>{_short}</b>
                     <span class="pt-tag">{_tag}</span>
