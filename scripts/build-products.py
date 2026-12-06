@@ -60,7 +60,7 @@ P = [
          say='I walk each move through, from the request to the first day, so no one is left wondering what comes next.', feats=['Transfer requests', 'Matching and approvals', 'Audit trail'], full=True,
          draft=['Transfer requests with reasons', 'Manager and HR approvals', 'Handover checklist', 'Transfer history per person', 'Notifications to everyone involved', 'Reports by team and site'],
          art='<rect x="16" y="24" width="64" height="84" rx="12" fill="#fff" opacity=".92"/><rect x="160" y="24" width="64" height="84" rx="12" fill="#fff" opacity=".92"/>' + ''.join(f'<rect x="{x}" y="{y}" width="12" height="12" rx="3" fill="#c9bdf7"/>' for x in (26, 44, 62) for y in (36, 56)) + ''.join(f'<rect x="{x}" y="{y}" width="12" height="12" rx="3" fill="#c9bdf7"/>' for x in (170, 188, 206) for y in (36, 56)) + '<path d="M86 66h68" stroke="#7a4cf0" stroke-width="4" stroke-linecap="round"/><path d="M146 56l12 10-12 10" stroke="#7a4cf0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="mv"><circle cx="120" cy="50" r="11" fill="#f28a1e"/><rect x="109" y="64" width="22" height="22" rx="9" fill="#f28a1e"/></g>'),
-    dict(id='mdm', cat='agentic', deck=True, short='Customer MDM for Airlines', n='05', name='Master Data Management (MDM) &amp; Golden Record for Airlines', tag='Find your customer. Build a single, trusted view.', ag='vera', who='Siti', role='Discovery', c='#2b3a9e', cd='#1f2b78', soft='#e8eafc',
+    dict(id='mdm', cat='agentic', deck=True, short='MDM for Airlines', n='05', name='Master Data Management (MDM) &amp; Golden Record for Airlines', tag='Find your customer. Build a single, trusted view.', ag='vera', who='Siti', role='Discovery', c='#2b3a9e', cd='#1f2b78', soft='#e8eafc',
          say='I start with the customer. One person, many accounts: I help an airline see them as one.', feats=['Single customer view', 'Golden record', 'Lower cost of ownership'], full=True, draft=[], art=''),
 ]
 
@@ -501,7 +501,7 @@ for p in P:
                 </button>'''
     if not p.get('soon'): sheets += sheet(p)
 
-# ---- Customer MDM for every industry: one deck per industry, loaded on demand from agentic/mdm/<slug>.html
+# ---- MDM for every industry: one deck per industry, loaded on demand from agentic/mdm/<slug>.html
 import mdm_ind.template as IND
 CATLABEL['mdmx'] = 'Customer MDM'
 mdmx_tiles = ''
@@ -509,7 +509,7 @@ os.makedirs('mdm', exist_ok=True)
 for _slug in IND.live():
     _I = IND.load(_slug)
     _p = dict(id='mdm-' + _slug, cat='mdmx', logo='assets/images/ypt-logo-320.png', ag='', who='Siti', role='Discovery', c='#2b3a9e', cd='#1f2b78', soft='#e8eafc',
-              name=f'Master Data Management (MDM) &amp; Golden Record for {_I["label"]}', short=f'Customer MDM for {_I["label"]}', tag=_I['tile'])
+              name=f'Master Data Management (MDM) &amp; Golden Record for {_I["label"]}', short=f'MDM for {_I["label"]}', tag=_I['tile'])
     open(f'mdm/{_slug}.html', 'w', encoding='utf8').write(IND.prefix_ids(deck_sheet(_p, _I), _slug))
     mdmx_tiles += f'''
                 <button type="button" class="pt" id="{_p['id']}" data-open="{_p['id']}" data-lazy="mdm/{_slug}.html" aria-haspopup="dialog" data-name="{_p['name']}" data-who="Siti" style="--c:{_p['c']};--cd:{_p['cd']};--soft:{_p['soft']}">
@@ -519,9 +519,9 @@ for _slug in IND.live():
                     <span class="pt-go">Open <i aria-hidden="true">→</i></span>
                 </button>'''
 _air = f'''
-                <button type="button" class="pt" id="mdm-airlines" data-open="mdm" aria-haspopup="dialog" data-name="Customer MDM for Airlines" data-who="Siti" style="--c:#2b3a9e;--cd:#1f2b78;--soft:#e8eafc">
+                <button type="button" class="pt" id="mdm-airlines" data-open="mdm" aria-haspopup="dialog" data-name="MDM for Airlines" data-who="Siti" style="--c:#2b3a9e;--cd:#1f2b78;--soft:#e8eafc">
                     <span class="pt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{IND.MD.IC['plane']}"/></svg></span>
-                    <b>Customer MDM for Airlines</b>
+                    <b>MDM for Airlines</b>
                     <span class="pt-tag">One traveller across flights, hotels, loyalty and app.</span>
                     <span class="pt-go">Open <i aria-hidden="true">→</i></span>
                 </button>'''
